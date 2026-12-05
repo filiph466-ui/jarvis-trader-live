@@ -766,10 +766,10 @@ function renderBt(){
 }
 
 /* ---------- Ewolucja bota (dane: D.evo z procesu ewolucji, przez pełną migawkę co ~30 s) ---------- */
-const PN={fast:'EMA szybka',slow:'EMA wolna',stopAtr:'stop',cool:'przerwa',sides:'kierunki',regime:'filtr BTC',risk:'ryzyko'};
+const PN={fast:'EMA szybka',slow:'EMA wolna',stopAtr:'stop',cool:'przerwa',sides:'kierunki',regime:'filtr BTC',fng:'strach/chciwość',news:'filtr newsów',risk:'ryzyko'};
 function pv(k,v){if(k==='stopAtr')return N1.format(v).replace(',0','')+'×ATR';if(k==='cool')return v+' św. ('+(v*4)+' h)';if(k==='sides')return v==='LS'?'long + short':v==='L'?'tylko long':'tylko short';
-  if(k==='regime')return v==='btc'?'włączony':'wyłączony';if(k==='risk')return nf(2).format(v*100).replace(/,?0+$/,'')+'%';return String(v);}
-function pChips(p,base){let h='';for(const k of ['fast','slow','stopAtr','cool','sides','regime','risk']){const ch=base&&base[k]!==p[k];
+  if(k==='regime')return v==='btc'?'włączony':'wyłączony';if(k==='fng')return ({none:'wyłączony',contra:'pod prąd',follow:'z prądem',half:'pół stawki'})[v||'none']||v;if(k==='news')return v==='block'?'pauza po ważnym newsie':'wyłączony';if(k==='risk')return nf(2).format(v*100).replace(/,?0+$/,'')+'%';return String(v);}
+function pChips(p,base){let h='';for(const k of ['fast','slow','stopAtr','cool','sides','regime','fng','news','risk']){if((k==='fng'||k==='news')&&!p[k]&&!(base&&base[k]))continue;const ch=base&&(base[k]||'none')!==(p[k]||'none');
   if(base&&!ch)continue;h+='<span class="pc'+(ch?' chg':'')+'">'+PN[k]+' <b>'+(ch?esc(pv(k,base[k]))+' → ':'')+esc(pv(k,p[k]))+'</b></span>';}
   return h||'<span class="pc">bez zmian parametrów</span>';}
 function plainP(p){return 'Kupuje (long), gdy szybka średnia z '+p.fast+' świec 4h jest nad wolną z '+p.slow+' świec i cena jest nad wolną; '+(p.sides==='L'?'nie gra na spadki':'gra na spadek (short) w odwrotnej sytuacji')+(p.sides==='S'?' (tylko short — bez kupowania)':'')+
