@@ -231,6 +231,50 @@ footer{color:var(--dim2);font-size:12px;text-align:center;margin-top:20px;line-h
 @media (max-width:1280px){#evGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}#evTl{grid-column:1 / -1}.evStats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:780px){#evGrid{grid-template-columns:minmax(0,1fr)}#evLbInfo{display:none}.evStats{grid-template-columns:1fr 1fr}.evHow{grid-template-columns:1fr}
  .lr{grid-template-columns:22px 1fr auto;grid-template-areas:"rk ds v" "sh sh sh" "gt gt gt";row-gap:7px}.lr .rk{grid-area:rk}.lr .vb{grid-area:v}.lr .ds{grid-area:ds}.lr .shw{grid-area:sh}.lr .gate{grid-area:gt}.tl{max-height:360px}}
+
+/* ---------- zakładki + Wiadomości i nastroje ---------- */
+#tabsMain{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.tabM{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--dim);font-weight:800;font-size:14px;letter-spacing:.02em;cursor:pointer;font-family:inherit}
+.tabM.on{color:#fff;border-color:var(--pink);background:linear-gradient(135deg,rgba(255,46,136,.22),rgba(169,114,255,.14));box-shadow:0 0 22px rgba(255,46,136,.35)}
+.tabM .bd{display:none;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--cyan);color:#000;font-size:11px;font-weight:900;align-items:center;justify-content:center;box-shadow:0 0 12px var(--cyan)}
+.tabM .bd.on{display:inline-flex;animation:pls 1.6s infinite}
+body.vNews #grid,body.vNews #ticker{display:none}
+#newsView{display:none}body.vNews #newsView{display:grid}
+#newsView{gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);grid-template-areas:"mood feed" "coins feed" "srcs feed"}
+#nMood{grid-area:mood}#nCoins{grid-area:coins}#nFeedW{grid-area:feed}#nSrc{grid-area:srcs}
+.ngauge{position:relative;width:100%;max-width:280px;margin:4px auto 0;height:auto;background:none;border-radius:0}.ngauge:after{display:none}
+.ngauge canvas{width:100%;height:120px;background:none!important;border:0!important;box-shadow:none!important}
+.ngauge .gv{position:relative;margin-top:2px;text-align:center}.ngauge .gv b{display:block;font-family:var(--mono);font-size:40px;line-height:1;font-weight:900}.ngauge .gv span{font-size:12.5px;color:var(--dim);font-weight:700}
+.moodRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.moodRow>div{border:1px solid var(--line2);border-radius:12px;padding:8px 10px}.moodRow .a{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.07em}.moodRow .b{font-family:var(--mono);font-weight:800;font-size:16px;margin-top:2px}.moodRow .c{font-size:11px;color:var(--dim)}
+.sbar{position:relative;height:8px;border-radius:6px;background:linear-gradient(90deg,rgba(255,51,88,.25),rgba(255,255,255,.06) 50%,rgba(53,224,138,.25));margin-top:6px}
+.sbar i{position:absolute;top:-3px;width:4px;height:14px;border-radius:3px;background:#fff;box-shadow:0 0 8px #fff;transform:translateX(-2px);transition:left .6s}
+.cc{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:center;padding:7px 8px;border-radius:11px;background:rgba(255,255,255,.025);margin-bottom:6px;cursor:pointer;border:1px solid transparent}
+.cc.on{border-color:var(--cyan)}.cc .sym{font-weight:900;font-family:var(--mono);display:flex;align-items:center;gap:6px}.cc .sym i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.cc .n{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:right;white-space:nowrap}.cc .spk{color:var(--yellow);font-weight:900}
+.cc .lq{grid-column:2 / 4;font-size:10.5px;color:var(--dim);font-family:var(--mono);margin-top:-2px}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fb{border:1px solid var(--line2);background:rgba(255,255,255,.02);color:var(--dim);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.fb.on{color:#000;background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px rgba(53,214,232,.5)}
+#nFeed{display:flex;flex-direction:column;gap:7px;max-height:1180px;overflow:auto;padding-right:3px}
+.ni{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 11px;border-radius:13px;background:rgba(255,255,255,.025);border:1px solid var(--line2);border-left:4px solid var(--sc,rgba(255,255,255,.2))}
+.ni.pos{--sc:var(--green)}.ni.neg{--sc:var(--red)}.ni.neu{--sc:rgba(255,255,255,.25)}
+.ni.imp{background:linear-gradient(90deg,rgba(255,194,74,.08),rgba(255,255,255,.02))}
+.ni.new{animation:nnew 2.4s ease-out}
+@keyframes nnew{0%{background:rgba(53,214,232,.35);box-shadow:0 0 26px rgba(53,214,232,.6)}100%{}}
+.ni .ic{font-size:22px;line-height:1;text-align:center;padding-top:2px}
+.ni .hd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:var(--dim)}
+.ni .hd b{color:var(--tx)}.ni .tt{font-size:14px;line-height:1.42;margin-top:4px;word-break:break-word}.ni .tt a{color:var(--tx);text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.3)}.ni .tt a:hover{color:var(--cyan)}
+.ctag{font-family:var(--mono);font-size:11px;font-weight:900;padding:2px 7px;border-radius:7px;color:#000;background:var(--c)}
+.stag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:7px;border:1px solid}
+.stag.pos{color:var(--green);border-color:rgba(53,224,138,.5)}.stag.neg{color:var(--red);border-color:rgba(255,51,88,.5)}.stag.neu{color:var(--dim);border-color:var(--line2)}
+.utag{font-size:11px;font-weight:900;padding:2px 8px;border-radius:7px;background:var(--amber);color:#000}.utag.hot{background:var(--red);color:#fff;box-shadow:0 0 10px rgba(255,51,88,.7)}
+.sr{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:12px;padding:5px 2px;border-bottom:1px solid var(--line2)}
+.sr .dt{width:8px;height:8px;border-radius:50%;background:var(--dim2)}.sr .dt.ok{background:var(--green);box-shadow:0 0 8px var(--green)}.sr .dt.err{background:var(--red)}.sr .dt.off{background:transparent;border:1px solid var(--dim2)}
+.sr .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sr .smd{font-size:10px;font-weight:900;padding:1px 6px;border-radius:6px;margin-left:5px;vertical-align:1px}.smd.push{background:var(--lime);color:#000}.smd.poll{background:rgba(255,255,255,.1);color:var(--dim)}.smd.off{border:1px solid var(--dim2);color:var(--dim2)}
+.sr .v{font-family:var(--mono);color:var(--dim);font-size:11px;text-align:right;white-space:nowrap}
+@media (max-width:1100px){#newsView{grid-template-columns:minmax(0,1fr);grid-template-areas:"mood" "feed" "coins" "srcs"}#nFeed{max-height:none}}
+@media (max-width:780px){.tabM{flex:1;justify-content:center;padding:10px 8px;font-size:13px}.ni{grid-template-columns:26px minmax(0,1fr);padding:9px}.ni .ic{font-size:18px}.ni .tt{font-size:13.5px}.ngauge .gv b{font-size:34px}.moodRow .b{font-size:15px}}
 @media (max-width:1280px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero orbit" "chart chart" "pos radar" "pos jr" "eq ses" "evo evo" "how bt"}.chartbox{min-height:360px}}
 @media (max-width:780px){#app{padding:10px 10px 30px}#grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "orbit" "pos" "radar" "chart" "eq" "ses" "jr" "evo" "how" "bt";gap:12px}
  .w{padding:14px 13px;border-radius:16px}#balance{font-size:clamp(48px,15vw,70px)}#status3{gap:6px}.st .b{font-size:16px}.st{padding:8px 8px}
@@ -250,6 +294,10 @@ footer{color:var(--dim2);font-size:12px;text-align:center;margin-top:20px;line-h
   <span class="pill" title="Bot podejmuje decyzje tylko po zamknięciu świecy 4-godzinnej">Następna decyzja za <b class="num" id="cd">--:--:--</b></span>
 </div>
 <div id="banner"></div>
+<nav id="tabsMain" aria-label="Widok">
+  <button class="tabM on" id="tabBot" data-v="bot">🤖 Bot</button>
+  <button class="tabM" id="tabNews" data-v="news">📰 Wiadomości i nastroje <span class="bd" id="newsBadge">0</span></button>
+</nav>
 <div id="ticker" aria-label="Ceny na żywo"><div id="tickTrack"></div></div>
 
 <main id="grid">
@@ -355,6 +403,33 @@ footer{color:var(--dim2);font-size:12px;text-align:center;margin-top:20px;line-h
   <div class="note">Dane: świece z Binance, koszty wliczone. Strategię wybrano na danych styczeń–czerwiec, a lipiec–grudzień to test na danych, których nie używano do wyboru. 2026 był rokiem mocnych spadków, więc duża część zysku pochodzi z pozycji short. Wynik z przeszłości nie gwarantuje przyszłych wyników.</div>
 </section>
 </main>
+<main id="newsView" aria-label="Wiadomości i nastroje">
+<section class="w c-cy" id="nMood">
+  <div class="wh"><h2>Nastrój rynku</h2><span class="r" id="nMoodInfo"></span></div>
+  <div class="ngauge"><canvas id="cGauge"></canvas><div class="gv"><b id="gVal">—</b><span id="gLbl">indeks strachu i chciwości</span></div></div>
+  <div class="moodRow">
+    <div title="Średni wydźwięk wiadomości z ostatniej godziny, ważony ich wagą"><div class="a">Wiadomości • 1 h</div><div class="b" id="mS1">—</div><div class="c" id="mS1w"></div><div class="sbar"><i id="mS1b" style="left:50%"></i></div></div>
+    <div title="Średni wydźwięk wiadomości z 24 godzin"><div class="a">Wiadomości • 24 h</div><div class="b" id="mS24">—</div><div class="c" id="mS24w"></div><div class="sbar"><i id="mS24b" style="left:50%"></i></div></div>
+    <div><div class="a">Wiadomości • 24 h</div><div class="b" id="mN24">—</div><div class="c" id="mN24c"></div></div>
+    <div><div class="a">Źródła na żywo</div><div class="b" id="mSrc">—</div><div class="c" id="mSrcC"></div></div>
+  </div>
+  <div class="note" style="margin-top:10px">Bot na razie <b>nie</b> zmienia przez to transakcji. Filtr newsów i nastrojów gra „na niby” jako osobna wersja w sekcji Ewolucja i musi przejść te same 15 warunków.</div>
+</section>
+<section class="w c-vi" id="nCoins">
+  <div class="wh"><h2>Monety</h2><span class="r">wydźwięk 24 h • wiadomości 1 h/24 h</span></div>
+  <div id="nCoinList"></div>
+</section>
+<section class="w c-gr" id="nSrc">
+  <div class="wh"><h2>Źródła</h2><span class="r" id="nSrcInfo"></span></div>
+  <div id="nSrcList"></div>
+  <div class="note" style="margin-top:8px"><b style="color:var(--lime)">PUSH</b> = informacje same spływają na żywo. Pozostałe portale nie mają wersji push, więc bot pyta je co 1–2 min tylko „czy jest coś nowego”.</div>
+</section>
+<section class="w" id="nFeedW">
+  <div class="wh"><h2>Wiadomości na żywo</h2><span class="r" id="nFeedInfo"></span></div>
+  <div class="flt" id="nFlt"></div>
+  <div id="nFeed"><div class="empty">czekam na pierwsze wiadomości…</div></div>
+</section>
+</main>
 <footer>Jarvis Trader v2 • konto demo: bot nie ma kluczy do giełdy i nie składa prawdziwych zleceń • ceny na żywo z Binance (publiczne API) • podgląd tylko do odczytu<br><span id="ft" class="num"></span></footer>
 </div>
 <div id="toast"></div>
@@ -393,7 +468,8 @@ function mergeById(dst,src,max){if(!src)return dst;const last=dst.length?dst[dst
 let logSeen=0,trSeen=0,shownLog=0,evN=0;
 function onFull(m){
   const first=!D;
-  D={meta:m.meta,acct:m.acct,pos:m.pos,mk:m.mk,trades:m.trades||[],log:m.log||[],eq:m.eq||[],daily:m.daily||[],bt:m.bt,P:m.P,evo:m.evo||null};
+  D={meta:m.meta,acct:m.acct,pos:m.pos,mk:m.mk,trades:m.trades||[],log:m.log||[],eq:m.eq||[],daily:m.daily||[],bt:m.bt,P:m.P,evo:m.evo||null,news:m.news||null};
+  newsMerge(m.news?m.news.items:[],first);
   for(const k of D.mk){k.bars=k.bars||[];}
   if(!focus||!D.mk.find(x=>x.sym===focus))focus=(D.pos[0]&&D.pos[0].sym)||D.mk[0].sym;
   setTargets();
@@ -411,6 +487,7 @@ function onTick(m){
       if(!L0||bar[0]>L0[0]){b.push(bar);k.ef.push(x.lb[5]);k.es.push(x.lb[6]);if(b.length>200){b.shift();k.ef.shift();k.es.shift();}}
       else if(bar[0]===L0[0]){b[b.length-1]=bar;k.ef[k.ef.length-1]=x.lb[5];k.es[k.es.length-1]=x.lb[6];}}}
   mergeById(D.trades,m.trades,200);mergeById(D.log,m.log,200);
+  if(m.nw)newsMerge(m.nw,false);
   if(m.eqLast){const e=D.eq,la=e[e.length-1];if(!la||m.eqLast[0]>la[0])e.push(m.eqLast);}
   setTargets();
   for(const k of D.mk){const o=old[k.sym];if(o&&k.mid!==o)flashPx(k.sym,k.mid>o?1:-1);}
@@ -599,7 +676,7 @@ function renderSlow(full){
   else bn.style.display='none';
   // pozycje + sesja + log
   renderPos(full);renderSession();renderJournal(full);renderLog(full);renderSig();if(full)renderBt();
-  renderEvo();renderParams();
+  renderEvo();renderParams();renderNews();
   setT('#posInfo',D.pos.length?('zaangażowane '+usd(expo)+' z '+usd(eq)):'');
   setT('#eqInfo','od '+dhm(A.startedAt));
   setT('#jInfo',A.trades?A.trades+' zamkniętych':'');
@@ -755,6 +832,76 @@ function renderParams(){const P=D.P;if(!P)return;const k=[P.fast,P.slow,P.stopAt
   document.querySelectorAll('.pF').forEach(e=>e.textContent=P.fast);document.querySelectorAll('.pS').forEach(e=>e.textContent=P.slow);
   setT('#hStop',N1.format(P.stopAtr).replace(',0',''));setT('#hCool',P.coolBars?', potem przerwa '+(P.coolBars*4)+' h na tej monecie':'');
   setT('#hExtra',(P.sides==='L'?' Tylko long.':P.sides==='S'?' Tylko short.':'')+(P.regime==='btc'?' Filtr trendu BTC (średnia 200).':''));}
+
+/* ---------- Wiadomości i nastroje (tylko prawdziwe wiadomości ze skrzynki ingest.js) ---------- */
+const NW={items:new Map(),fresh:new Set(),seenMax:0,unseen:0,flt:'all',key:'',view:'bot'};
+const SICON={news:'📰',exchange:'🏦',index:'🧭',forum:'🟧'};
+const SRCICON={bluesky:'🦋',nostr:'🟣',hn:'🟧','bybit-liq':'💥','binance-whales':'🐋','binance-ann':'🏦',fng:'😨','cg-trending':'🔥',inbox:'📥'};
+const SRCNAME={coindesk:'CoinDesk',cointelegraph:'Cointelegraph',theblock:'The Block',decrypt:'Decrypt',cryptoslate:'CryptoSlate',cryptopotato:'CryptoPotato',newsbtc:'NewsBTC',utoday:'U.Today',beincrypto:'BeInCrypto',thedefiant:'The Defiant',blockworks:'Blockworks',bitcoinmagazine:'Bitcoin Magazine',
+  'binance-ann':'Binance',fng:'Strach/chciwość','cg-trending':'CoinGecko',bluesky:'Bluesky',nostr:'Nostr',hn:'Hacker News','bybit-liq':'Bybit likwidacje','binance-whales':'Binance wieloryby',inbox:'Most'};
+function newsMerge(list,initial){if(!list)return;let added=0;
+  for(const x of list){if(NW.items.has(x.id))continue;NW.items.set(x.id,x);if(!initial&&NW.seenMax){NW.fresh.add(x.id);added++;}}
+  if(NW.items.size>220){const ids=[...NW.items.values()].sort((a,b)=>b.ts-a.ts||b.id-a.id).slice(200).map(x=>x.id);for(const i of ids)NW.items.delete(i);}
+  const mx=Math.max(0,...NW.items.keys());if(!NW.seenMax||initial)NW.seenMax=mx;
+  if(added){if(NW.view!=='news'){NW.unseen+=added;const b=$('#newsBadge');b.textContent=String(Math.min(99,NW.unseen));b.classList.add('on');}NW.key='';}
+}
+const isImp=x=>x.i>=0.5||(x.g>=0.6&&x.k!=='social');
+const sCls=s=>s==null?'neu':s>0.15?'pos':s<-0.15?'neg':'neu';
+const sTxt=s=>s==null?'—':(s>0?'+':s<0?'−':'')+N2.format(Math.abs(s));
+const sWord=s=>s>0.15?'pozytywna':s<-0.15?'negatywna':'neutralna';
+function nTime(ts){const d=new Date(ts),n=new Date();const same=d.toLocaleDateString('pl-PL',{timeZone:'Europe/Warsaw'})===n.toLocaleDateString('pl-PL',{timeZone:'Europe/Warsaw'});return same?hm(ts):dhm(ts);}
+const safeUrl=u=>u&&/^https?:\/\//i.test(u)?u.replace(/"/g,'%22'):null;
+const FNGPL={'Extreme Fear':'skrajny strach','Fear':'strach','Neutral':'neutralnie','Greed':'chciwość','Extreme Greed':'skrajna chciwość'};
+function filtItems(){const all=[...NW.items.values()].sort((a,b)=>b.ts-a.ts||b.id-a.id);const f=NW.flt;
+  if(f==='all')return all;if(f==='imp')return all.filter(isImp);if(f==='news')return all.filter(x=>x.k==='news'||x.k==='exchange');if(f==='social')return all.filter(x=>x.k==='social'||x.k==='forum');if(f==='market')return all.filter(x=>x.k==='market'||x.k==='index');
+  return all.filter(x=>x.c.includes(f));}
+function renderNewsFlt(){const C=['BTC','ETH','SOL','XRP','BNB','DOGE','SUI'];const opts=[['all','Wszystkie'],['imp','⚡ Ważne'],['news','📰 Newsy'],['social','💬 Social'],['market','📊 Rynek']].concat(C.map(c=>[c,c]));
+  $('#nFlt').innerHTML=opts.map(([k,l])=>'<button class="fb'+(NW.flt===k?' on':'')+'" data-f="'+k+'"'+(C.includes(k)?' style="--c:'+pcol(k)+'"':'')+'>'+l+'</button>').join('');}
+function renderNews(){
+  const N=D&&D.news;if(NW.view!=='news')return;
+  const key=(N?N.ts:0)+'|'+NW.items.size+'|'+NW.flt+'|'+Math.floor(Date.now()/30000);if(key===NW.key)return;NW.key=key;
+  if(!N){$('#nFeed').innerHTML='<div class="empty">Skrzynka wiadomości jeszcze nie przysłała danych.</div>';return;}
+  // nastrój
+  const fg=N.mood.fng;setT('#gVal',fg?String(fg.v):'—');setT('#gLbl',fg?(FNGPL[fg.l]||fg.l)+(fg.prev!=null?' • wczoraj '+fg.prev:''):'indeks strachu i chciwości');drawGauge(fg?fg.v:null);
+  setT('#nMoodInfo',fg?'indeks z '+dhm(fg.ts).slice(0,5):'');
+  const sb=(id,v)=>{setT(id,sTxt(v));setT(id+'w',v!=null?sWord(v):'');const e=$(id);e.className='b '+(v==null?'':cls(v>0.15?1:v<-0.15?-1:0));$(id+'b').style.left=(50+clamp(v||0,-1,1)*50)+'%';};
+  sb('#mS1',N.mood.s1);sb('#mS24',N.mood.s24);
+  setT('#mN24',String(N.mood.n24||0));setT('#mN24c',(N.coins.ALL.n1||0)+' w ostatniej godzinie');
+  const live=N.src.filter(s=>s.m!=='off'),okN=live.filter(s=>s.st==='ok').length;setT('#mSrc',okN+'/'+live.length);setT('#mSrcC',N.src.filter(s=>s.m==='push'&&s.st==='ok').length+' push na żywo');
+  // monety
+  let h='';for(const c of ['BTC','ETH','SOL','XRP','BNB','DOGE','SUI']){const x=N.coins[c]||{},lq=N.liq&&N.liq[c];
+    h+='<div class="cc'+(NW.flt===c?' on':'')+'" data-f="'+c+'" style="--c:'+pcol(c)+'" title="Kliknij, aby pokazać tylko wiadomości o '+c+'"><span class="sym"><i></i>'+c+'</span><div><div class="sbar"><i style="left:'+(50+clamp(x.s24||0,-1,1)*50)+'%"></i></div></div>'+
+      '<span class="n"><b class="'+cls(x.s24>0.15?1:x.s24<-0.15?-1:0)+'">'+sTxt(x.s24)+'</b> • '+(x.n1||0)+'/'+(x.n24||0)+(x.spike>=2?' <span class="spk" title="Wiadomości w ostatniej godzinie vs zwykle">⚡×'+N1.format(x.spike)+'</span>':'')+'</span>'+
+      (lq&&(lq.l||lq.s)?'<div class="lq">likwidacje 1 h: longi '+(lq.l/1e3).toFixed(0)+' tys. $ • shorty '+(lq.s/1e3).toFixed(0)+' tys. $</div>':'')+'</div>';}
+  $('#nCoinList').innerHTML=h;
+  // źródła
+  const so=N.src.slice().sort((a,b)=>(a.m==='off')-(b.m==='off')||(b.m==='push')-(a.m==='push')||b.d24-a.d24);
+  $('#nSrcList').innerHTML=so.map(s=>'<div class="sr"><span class="dt '+(s.m==='off'?'off':s.st==='ok'?'ok':s.st==='błąd'?'err':'')+'"></span><span class="nm">'+esc(s.n)+'<span class="smd '+s.m+'">'+(s.m==='push'?'PUSH':s.m==='poll'?'co 1–2 min':s.st)+'</span></span><span class="v">'+(s.m==='off'?'':s.ph+'/h'+(s.lat!=null&&s.m==='push'?' • '+(s.lat<60000?Math.round(s.lat/1000)+' s':Math.round(s.lat/60000)+' min'):''))+'</span></div>').join('');
+  setT('#nSrcInfo',okN+' działa');
+  // lista
+  renderNewsFlt();const it=filtItems().slice(0,80);
+  setT('#nFeedInfo',it.length+' pokazanych • najnowsze na górze');
+  $('#nFeed').innerHTML=it.length?it.map(x=>{const sc=sCls(x.s),u=safeUrl(x.u),imp=isImp(x);
+    const ic=SRCICON[x.src]||SICON[x.k]||'📰';const nm=SRCNAME[x.src]||(N.src.find(s=>s.id===x.src)||{}).n||x.src;
+    return '<div class="ni '+sc+(imp?' imp':'')+(NW.fresh.has(x.id)?' new':'')+'"><span class="ic">'+ic+'</span><div><div class="hd"><b>'+esc(nm)+'</b><span class="num">'+nTime(x.ts)+'</span>'+
+      x.c.map(c=>'<span class="ctag" style="--c:'+pcol(c)+'">'+c+'</span>').join('')+(x.m&&!x.c.length?'<span class="ctag" style="--c:#9a94a4">RYNEK</span>':'')+
+      '<span class="stag '+sc+'">'+sWord(x.s)+' '+sTxt(x.s)+'</span>'+(x.g>=0.7&&imp&&x.k!=='social'?'<span class="utag hot">PILNE</span>':imp?'<span class="utag">ważne</span>':'')+'</div>'+
+      '<div class="tt">'+(u?'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+esc(x.t)+'</a>':esc(x.t))+'</div></div></div>';}).join(''):'<div class="empty">Brak wiadomości dla tego filtra.</div>';
+  NW.fresh.clear();
+}
+function drawGauge(v){const cv=$('#cGauge');if(!cv)return;const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;
+  const g=cv.getContext('2d');g.scale(dpr,dpr);const w=r.width,h=r.height,cx=w/2,cy=h-8,R=Math.min(w/2-12,h-16);
+  const cols=[[0,'#ff3358'],[25,'#ff8a3d'],[45,'#ffd23f'],[55,'#b6ff3c'],[75,'#35e08a']];g.lineWidth=14;g.lineCap='round';
+  for(let i=0;i<cols.length;i++){const a0=Math.PI+(cols[i][0]/100)*Math.PI,a1=Math.PI+((i+1<cols.length?cols[i+1][0]:100)/100)*Math.PI;g.strokeStyle=cols[i][1];g.globalAlpha=.85;g.shadowColor=cols[i][1];g.shadowBlur=10;g.beginPath();g.arc(cx,cy,R,a0+0.02,a1-0.02);g.stroke();}
+  g.globalAlpha=1;g.shadowBlur=0;if(v==null)return;const a=Math.PI+(v/100)*Math.PI;g.strokeStyle='#fff';g.lineWidth=3;g.shadowColor='#fff';g.shadowBlur=12;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*(R-18),cy+Math.sin(a)*(R-18));g.stroke();
+  g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,5,0,Math.PI*2);g.fill();}
+function setView(v){NW.view=v;document.body.classList.toggle('vNews',v==='news');$('#tabBot').classList.toggle('on',v!=='news');$('#tabNews').classList.toggle('on',v==='news');
+  if(v==='news'){NW.unseen=0;$('#newsBadge').classList.remove('on');NW.key='';renderNews();}
+  try{history.replaceState(null,'',v==='news'?'#wiadomosci':location.pathname+location.search);}catch(e){}
+  if(v!=='news')window.dispatchEvent(new Event('resize'));}
+function setupTabs(){$('#tabBot').onclick=()=>setView('bot');$('#tabNews').onclick=()=>setView('news');
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||!b.closest('#newsView'))return;const f=b.dataset.f;NW.flt=NW.flt===f&&f!=='all'?'all':f;NW.key='';renderNews();});
+  if(/wiadomosci|news/.test(location.hash))setView('news');}
 
 /* ---------- render szybki (co klatkę) ---------- */
 const kv={};
@@ -958,17 +1105,18 @@ function drawRadar(T){
 let slowT=0,lastF=0,fN=0;
 function frame(now){
   const dt=Math.min(.1,(now-lastF)/1000||0.016);lastF=now;fN++;
-  if(D){lerp(now);try{renderFast(now);const T=now/1000;if(fN%2===0){drawChart(T);drawEq(T);drawRadar(T);}drawOrbit(dt);}catch(e){console.error(e);}if(now-slowT>500){slowT=now;try{renderSlow(false);}catch(e){console.error(e);}}}
+  if(D){lerp(now);try{renderFast(now);const T=now/1000;if(NW.view!=='news'){if(fN%2===0){drawChart(T);drawEq(T);drawRadar(T);}drawOrbit(dt);}}catch(e){console.error(e);}if(now-slowT>500){slowT=now;try{renderSlow(false);}catch(e){console.error(e);}}}
   else if(now-slowT>1000){slowT=now;const sec=Math.round((Date.now()-net.opened)/1000);
     setT('#connTxt',sec>=20?'Brak danych ('+sec+' s)':'Łączenie…');
     if(sec>=20){const bn=$('#banner');bn.style.display='block';bn.textContent='Nie udało się jeszcze odebrać danych od bota ('+sec+' s). Strona próbuje dalej sama. Jeśli to trwa kilka minut, odśwież stronę.';}}
   requestAnimationFrame(frame);
 }
 function init(){
+  setupTabs();
   if(RELAY)connectRelay();else connectSSE();
   requestAnimationFrame(frame);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)orbit.sched.length=0;});
-  window.__JT={state:()=>D?{connected:Date.now()-net.last<(RELAY?15000:7000),equity:liveEq(),trades:D.acct.trades,positions:D.pos.length,markets:D.mk.length,bars:D.mk[0].bars.length,sinceMs:Date.now()-net.last,key:net.keyState,bad:net.bad,focus,log:D.log.slice(-3).map(l=>l.text),fired:orbit.fired,events:evN,ticks:net.cnt}:{waiting:true,hello:net.hello,bad:net.bad,key:net.keyState},
+  window.__JT={news:()=>({items:NW.items.size,view:NW.view,flt:NW.flt,shown:document.querySelectorAll('#nFeed .ni').length}),setView,state:()=>D?{connected:Date.now()-net.last<(RELAY?15000:7000),equity:liveEq(),trades:D.acct.trades,positions:D.pos.length,markets:D.mk.length,bars:D.mk[0].bars.length,sinceMs:Date.now()-net.last,key:net.keyState,bad:net.bad,focus,log:D.log.slice(-3).map(l=>l.text),fired:orbit.fired,events:evN,ticks:net.cnt}:{waiting:true,hello:net.hello,bad:net.bad,key:net.keyState},
     setFocus};
   if(/[?&]debug/.test(location.search)){window.__JT.fire=(m,p)=>pulse(m,p||1.3,false,0);window.__JT.fakeEv=(kind,text,sym)=>{const id=(D.log.length?D.log[D.log.length-1].id:0)+1;D.log.push({id,ts:Date.now(),kind,sym,text});scanEvents();renderLog(false);};}
 }
