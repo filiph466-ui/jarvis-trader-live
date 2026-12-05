@@ -875,7 +875,7 @@ async function connectRelay(){
     if(net.es){try{net.es.close();}catch(e){}}
     const es=new EventSource(RELAY.base+'/'+RELAY.chan);net.es=es;
     es.onopen=()=>{sayHello();};
-    es.onmessage=e=>{net.chain=net.chain.then(()=>relayHandle(e.data)).catch(err=>{net.bad++;});};
+    es.onmessage=e=>{net.chain=net.chain.then(()=>relayHandle(e.data)).catch(err=>{net.bad++;console.warn('JT relay:',err&&err.message||err);});};
     es.onerror=()=>{if(es.readyState===2)setTimeout(open,3000);};
   };
   open();
@@ -904,15 +904,25 @@ function frame(now){
   const dt=Math.min(.1,(now-lastT)/1000);lastT=now;
   R.fpsF++;R.fpsT+=dt;if(R.fpsT>=.5){R.fps=Math.round(R.fpsF/R.fpsT);R.fpsF=0;R.fpsT=0;setText('#fps',R.fps+' fps');}
   if(W){lerpTokens(now);renderAll(now,dt);if(now-slowT>400){slowT=now;renderInfo();}drawOrbit(dt);}
-  else if(now-slowT>1000){slowT=now;setText('#statusTxt',RELAY?'Łączenie z botem przez relay… (pierwsza migawka do ~10 s)':'Łączenie z botem…');}
+  else if(now-slowT>1000){
+    slowT=now;
+    const sec=Math.round((Date.now()-(net.opened||Date.now()))/1000);
+    if(RELAY&&sec>=20){
+      if(!net.warnWait){net.warnWait=true;console.warn('JT: brak migawki od bota po',sec,'s. EventSource readyState=',net.es&&net.es.readyState,'hello=',net.hello,'błędów=',net.bad,net.keyState);}
+      setText('#statusTxt','Nie udało się połączyć z botem (brak danych od '+sec+' s). Strona próbuje ponownie — odśwież, jeśli nadal nic nie wraca.');
+      const ob=$('#offBanner');if(ob){ob.style.display='block';setText('#offTxt','Brak połączenia z botem od '+sec+' s. Czekam dalej i spróbuję ponownie automatycznie.');}
+      const cb=$('#connBadge');if(cb){setText('#connBadge','BRAK DANYCH');cb.className='pill warn';}
+    }else setText('#statusTxt',RELAY?'Łączenie z botem przez relay… (pierwsza migawka zwykle w kilka sekund)':'Łączenie z botem…');
+  }
   requestAnimationFrame(frame);
 }
 function init(){
   ['#cOrbit','#cChart','#spMom','#spFlow','#spFund','#cEq'].forEach(setupCanvas);
   bind();fitStage();
+  net.opened=Date.now();
   if(RELAY)connectRelay();else connectSSE();
   requestAnimationFrame(frame);
-  window.__JT={state:()=>W?({tick:W.tick,balance:W.balance,trades:W.nTrades,logId:W.logId,pos:W.positions.length,fps:R.fps,connected:Date.now()-net.last<(RELAY?15000:7000),price0:W.tokens[0].q,sinceMs:Date.now()-net.last,bad:net.bad,key:net.keyState,log:W.log.slice(-6).map(l=>l.tag+' '+l.text),focus:W.tokens[W.focus].sym,rate:net.rate,dur:net.dur}):{waiting:true,key:net.keyState,hello:net.hello}};
+  window.__JT={state:()=>W?({tick:W.tick,balance:W.balance,trades:W.nTrades,logId:W.logId,pos:W.positions.length,fps:R.fps,connected:Date.now()-net.last<(RELAY?15000:7000),price0:W.tokens[0].q,sinceMs:Date.now()-net.last,bad:net.bad,key:net.keyState,log:W.log.slice(-6).map(l=>l.tag+' '+l.text),focus:W.tokens[W.focus].sym,rate:net.rate,dur:net.dur}):{waiting:true,key:net.keyState,hello:net.hello,bad:net.bad,waitedMs:Date.now()-(net.opened||Date.now())}};
 }
 window.addEventListener('error',e=>{console.error('JT error:',e.message);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
