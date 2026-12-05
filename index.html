@@ -177,8 +177,8 @@ const RELAY=window.RELAY||null;
 const nf=d=>new Intl.NumberFormat('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d});
 const N2=nf(2),N1=nf(1);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
-const usd=v=>(v<0?'−':'')+'$'+N2.format(Math.abs(v));
-const susd=v=>(v<0?'−':'+')+'$'+N2.format(Math.abs(v));
+const usd=v=>(v<=-0.005?'−':'')+'$'+N2.format(Math.abs(v));
+const susd=v=>Math.abs(v)<0.005?'$0,00':(v<0?'−':'+')+'$'+N2.format(Math.abs(v));
 const pc=(v,d=1)=>(v<0?'−':'+')+nf(d).format(Math.abs(v*100))+'%';
 function pDec(p){return clamp(3-Math.floor(Math.log10(Math.max(p,1e-12))),2,7);}
 const px=p=>p?'$'+nf(pDec(p)).format(p):'—';
