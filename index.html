@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Jarvis Trader — bot trendowy na żywo (konto demo)</title>
+<title>Jarvis Trader — na żywo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23000'/%3E%3Crect x='3' y='9' width='26' height='15' rx='7.5' fill='%23fff'/%3E%3Cellipse cx='11.5' cy='16' rx='2' ry='3.4' fill='%23000'/%3E%3Cellipse cx='20.5' cy='16' rx='2' ry='3.4' fill='%23000'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#000;--pink:#ff2e88;--pink2:#ff5fa8;--red:#ff3358;--green:#35e08a;--amber:#ffc24a;--cyan:#35d6e8;--vio:#a972ff;--lime:#b6ff3c;--blue:#4da3ff;--orange:#ff8a3d;--yellow:#ffd23f;
@@ -232,8 +232,32 @@ footer{color:var(--dim2);font-size:12px;text-align:center;margin-top:20px;line-h
 @media (max-width:780px){#evGrid{grid-template-columns:minmax(0,1fr)}#evLbInfo{display:none}.evStats{grid-template-columns:1fr 1fr}.evHow{grid-template-columns:1fr}
  .lr{grid-template-columns:22px 1fr auto;grid-template-areas:"rk ds v" "sh sh sh" "gt gt gt";row-gap:7px}.lr .rk{grid-area:rk}.lr .vb{grid-area:v}.lr .ds{grid-area:ds}.lr .shw{grid-area:sh}.lr .gate{grid-area:gt}.tl{max-height:360px}}
 
-/* ---------- zakładki + Wiadomości i nastroje ---------- */
+/* ---------- zakładki + Wiadomości i nastroje + prawdziwe pieniądze ---------- */
 #tabsMain{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+#tabLive{border-color:rgba(255,210,63,.55);color:#ffe9a8}
+#tabLive.on{color:#fff;border-color:var(--yellow);background:linear-gradient(135deg,rgba(255,210,63,.25),rgba(53,224,138,.16));box-shadow:0 0 22px rgba(255,210,63,.4)}
+#tabLive .bd{background:var(--green);color:#04140a;box-shadow:0 0 12px var(--green)}
+.pill.money{border-color:rgba(255,210,63,.65);background:rgba(255,210,63,.1);color:#ffe9a8;cursor:pointer}
+.pill.money b{color:#fff}.pill.money.live .dot{background:var(--green);animation:pls 1.8s infinite}
+.pill.money.off{border-color:rgba(255,51,88,.5);color:#ffc2cc}.pill.money.warn{border-color:rgba(255,194,74,.55)}
+#liveView{display:none;gap:14px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"hero lim" "pos pos" "jr jr"}
+body.vLive #liveView{display:grid}
+body.vLive #grid,body.vLive #ticker,body.vNews #grid,body.vNews #ticker{display:none}
+#lvHero{grid-area:hero}#lvLim{grid-area:lim}#lvPos{grid-area:pos}#lvJr{grid-area:jr}
+.w.c-live{border-color:rgba(255,210,63,.5);box-shadow:0 0 32px rgba(255,210,63,.14)}
+.lvEq{font-size:clamp(48px,5.2vw,86px);line-height:1.02;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.lvSub{color:var(--dim);font-size:14px;line-height:1.5;margin-bottom:12px}
+.lvMode{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;font-weight:800;font-size:12.5px;letter-spacing:.04em;border:1px solid rgba(255,210,63,.5);background:rgba(255,210,63,.1);color:#ffe9a8;margin-bottom:4px}
+.lvMode.go{border-color:rgba(53,224,138,.6);background:rgba(53,224,138,.12);color:#bdffd9}
+.lvMode.stop{border-color:rgba(255,51,88,.55);background:rgba(255,51,88,.1);color:#ffc2cc}
+.lvMode.dry{border-color:rgba(255,194,74,.55);background:rgba(255,194,74,.1);color:#ffe3a6}
+.lvNote{font-size:12.5px;color:var(--dim);line-height:1.45;margin-top:10px}
+#lvPosBody table,#lvJrBody table{width:100%}
+#lvPosBody th,#lvJrBody th{text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:800;padding:6px 8px;border-bottom:1px solid var(--line2)}
+#lvPosBody td,#lvJrBody td{padding:8px;border-bottom:1px solid var(--line2);vertical-align:top}
+#lvJrBody{max-height:520px;overflow:auto}
+.lvEmpty{color:var(--dim);padding:12px 4px}
+@media (max-width:900px){#liveView{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "lim" "pos" "jr"}}
 .tabM{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--dim);font-weight:800;font-size:14px;letter-spacing:.02em;cursor:pointer;font-family:inherit}
 .tabM.on{color:#fff;border-color:var(--pink);background:linear-gradient(135deg,rgba(255,46,136,.22),rgba(169,114,255,.14));box-shadow:0 0 22px rgba(255,46,136,.35)}
 .tabM .bd{display:none;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--cyan);color:#000;font-size:11px;font-weight:900;align-items:center;justify-content:center;box-shadow:0 0 12px var(--cyan)}
@@ -289,13 +313,15 @@ body.vNews #grid,body.vNews #ticker{display:none}
 <div id="topbar">
   <span class="demo"><i></i>TRYB DEMO • wirtualne pieniądze</span>
   <span class="pill" id="pConn" title="Czy strona dostaje świeże dane od bota"><span class="dot"></span><b id="connTxt">Łączenie…</b></span>
-  <span class="pill" id="pFeed" title="Ceny na żywo z publicznego API Binance. Bot nie ma kluczy do giełdy."><span class="dot"></span><span id="feedTxt">Binance: —</span></span>
+  <span class="pill" id="pFeed" title="Ceny na żywo z publicznego API Binance."><span class="dot"></span><span id="feedTxt">Binance: —</span></span>
+  <button type="button" class="pill money" id="pLive" title="Podgląd prawdziwych pieniędzy na Binance"><span class="dot"></span><b id="livePillTxt">Prawdziwe pieniądze: —</b></button>
   <span class="sp"></span>
   <span class="pill" title="Bot podejmuje decyzje tylko po zamknięciu świecy 4-godzinnej">Następna decyzja za <b class="num" id="cd">--:--:--</b></span>
 </div>
 <div id="banner"></div>
 <nav id="tabsMain" aria-label="Widok">
-  <button class="tabM on" id="tabBot" data-v="bot">🤖 Bot</button>
+  <button class="tabM" id="tabLive" data-v="live">💰 PRAWDZIWE PIENIĄDZE (Binance) <span class="bd" id="liveBadge">LIVE</span></button>
+  <button class="tabM on" id="tabBot" data-v="bot">🤖 Bot (demo)</button>
   <button class="tabM" id="tabNews" data-v="news">📰 Wiadomości i nastroje <span class="bd" id="newsBadge">0</span></button>
 </nav>
 <div id="ticker" aria-label="Ceny na żywo"><div id="tickTrack"></div></div>
@@ -403,6 +429,40 @@ body.vNews #grid,body.vNews #ticker{display:none}
   <div class="note">Dane: świece z Binance, koszty wliczone. Strategię wybrano na danych styczeń–czerwiec, a lipiec–grudzień to test na danych, których nie używano do wyboru. 2026 był rokiem mocnych spadków, więc duża część zysku pochodzi z pozycji short. Wynik z przeszłości nie gwarantuje przyszłych wyników.</div>
 </section>
 </main>
+
+<main id="liveView" aria-label="Prawdziwe pieniądze Binance">
+<section class="w c-live" id="lvHero">
+  <div class="wh"><h2>PRAWDZIWE PIENIĄDZE (Binance)</h2><span class="r" id="lvUpd">—</span></div>
+  <div class="lvMode" id="lvMode">—</div>
+  <div class="lvEq num" id="lvEq">—</div>
+  <div class="lvSub" id="lvSub"></div>
+  <div class="kv4" id="lvKpis">
+    <div><div class="a">Gotówka</div><div class="b num" id="lvCash">—</div></div>
+    <div><div class="a">Od startu</div><div class="b num" id="lvRet">—</div></div>
+    <div><div class="a">Otwarte pozycje</div><div class="b num" id="lvNpos">—</div></div>
+    <div><div class="a">Pary</div><div class="b num" id="lvPairs">BTC/USDC • ETH/USDC</div></div>
+  </div>
+  <div class="lvNote">To są prawdziwe środki bota na Binance Spot (tylko USDC i pozycje BTC/ETH bota). Podgląd wyłącznie do odczytu — strona nie składa zleceń.</div>
+</section>
+<section class="w" id="lvLim">
+  <div class="wh"><h2>Limity bezpieczeństwa</h2><span class="r">stałe reguły bota</span></div>
+  <div class="kv4">
+    <div><div class="a">Dzienny spadek</div><div class="b num" id="lvLimDay">10%</div></div>
+    <div><div class="a">Całkowity spadek</div><div class="b num" id="lvLimTot">30%</div></div>
+    <div><div class="a">Limit kapitału bota</div><div class="b num" id="lvLimCap">20 USDC</div></div>
+    <div><div class="a">Min. wejście</div><div class="b num" id="lvLimMin">6,5 USDC</div></div>
+  </div>
+  <div class="lvNote" id="lvHalt"></div>
+</section>
+<section class="w" id="lvPos">
+  <div class="wh"><h2>Otwarte pozycje</h2><span class="r">cena i wynik na żywo</span></div>
+  <div id="lvPosBody"><div class="lvEmpty">Brak otwartych pozycji.</div></div>
+</section>
+<section class="w" id="lvJr">
+  <div class="wh"><h2>Zlecenia i transakcje</h2><span class="r">czas PL (Warszawa)</span></div>
+  <div id="lvJrBody"><div class="lvEmpty">Jeszcze nie było zleceń w tej sesji.</div></div>
+</section>
+</main>
 <main id="newsView" aria-label="Wiadomości i nastroje">
 <section class="w c-cy" id="nMood">
   <div class="wh"><h2>Nastrój rynku</h2><span class="r" id="nMoodInfo"></span></div>
@@ -430,7 +490,7 @@ body.vNews #grid,body.vNews #ticker{display:none}
   <div id="nFeed"><div class="empty">czekam na pierwsze wiadomości…</div></div>
 </section>
 </main>
-<footer>Jarvis Trader v2 • konto demo: bot nie ma kluczy do giełdy i nie składa prawdziwych zleceń • ceny na żywo z Binance (publiczne API) • podgląd tylko do odczytu<br><span id="ft" class="num"></span></footer>
+<footer>Jarvis Trader • zakładka Bot = konto demo (wirtualne pieniądze) • zakładka Prawdziwe pieniądze = Binance Spot, tylko podgląd • ceny z publicznego API Binance<br><span id="ft" class="num"></span></footer>
 </div>
 <div id="toast"></div>
 
@@ -468,12 +528,12 @@ function mergeById(dst,src,max){if(!src)return dst;const last=dst.length?dst[dst
 let logSeen=0,trSeen=0,shownLog=0,evN=0;
 function onFull(m){
   const first=!D;
-  D={meta:m.meta,acct:m.acct,pos:m.pos,mk:m.mk,trades:m.trades||[],log:m.log||[],eq:m.eq||[],daily:m.daily||[],bt:m.bt,P:m.P,evo:m.evo||null,news:m.news||null};
+  D={meta:m.meta,acct:m.acct,pos:m.pos,mk:m.mk,trades:m.trades||[],log:m.log||[],eq:m.eq||[],daily:m.daily||[],bt:m.bt,P:m.P,evo:m.evo||null,news:m.news||null,live:m.live||null};
   newsMerge(m.news?m.news.items:[],first);
   for(const k of D.mk){k.bars=k.bars||[];}
   if(!focus||!D.mk.find(x=>x.sym===focus))focus=(D.pos[0]&&D.pos[0].sym)||D.mk[0].sym;
   setTargets();
-  if(first){logSeen=D.log.length?D.log[D.log.length-1].id:0;trSeen=D.trades.length?D.trades[D.trades.length-1].id:0;buildStatic();}
+  if(first){logSeen=D.log.length?D.log[D.log.length-1].id:0;trSeen=D.trades.length?D.trades[D.trades.length-1].id:0;buildStatic();if(D.live&&D.live.mode==='live'&&!/wiadomosci|news|bot|demo/.test(location.hash))setView('live');}
   else scanEvents();
   renderSlow(true);
 }
@@ -488,6 +548,7 @@ function onTick(m){
       else if(bar[0]===L0[0]){b[b.length-1]=bar;k.ef[k.ef.length-1]=x.lb[5];k.es[k.es.length-1]=x.lb[6];}}}
   mergeById(D.trades,m.trades,200);mergeById(D.log,m.log,200);
   if(m.nw)newsMerge(m.nw,false);
+  if(m.live)D.live=m.live;
   if(m.eqLast){const e=D.eq,la=e[e.length-1];if(!la||m.eqLast[0]>la[0])e.push(m.eqLast);}
   setTargets();
   for(const k of D.mk){const o=old[k.sym];if(o&&k.mid!==o)flashPx(k.sym,k.mid>o?1:-1);}
@@ -625,6 +686,7 @@ function trendChip(s){return s>0?['↑ wzrost','chip tr c-up']:s<0?['↓ spadek'
 function setCls(el,c){if(el.dataset.c!==c){el.className=c;el.dataset.c=c;}}
 function renderSlow(full){
   if(!D)return;const A=D.acct,m=D.meta,now=Date.now();
+  try{renderLive();}catch(e){}
   setT('#botName',m.name||'Jarvis Trader');
   const nc=m.nextClose,left=nc-now,cyc=14400000;
   setT('#cdAt',hm(nc)+' (czas PL)');
@@ -895,13 +957,81 @@ function drawGauge(v){const cv=$('#cGauge');if(!cv)return;const r=cv.getBounding
   for(let i=0;i<cols.length;i++){const a0=Math.PI+(cols[i][0]/100)*Math.PI,a1=Math.PI+((i+1<cols.length?cols[i+1][0]:100)/100)*Math.PI;g.strokeStyle=cols[i][1];g.globalAlpha=.85;g.shadowColor=cols[i][1];g.shadowBlur=10;g.beginPath();g.arc(cx,cy,R,a0+0.02,a1-0.02);g.stroke();}
   g.globalAlpha=1;g.shadowBlur=0;if(v==null)return;const a=Math.PI+(v/100)*Math.PI;g.strokeStyle='#fff';g.lineWidth=3;g.shadowColor='#fff';g.shadowBlur=12;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*(R-18),cy+Math.sin(a)*(R-18));g.stroke();
   g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,5,0,Math.PI*2);g.fill();}
-function setView(v){NW.view=v;document.body.classList.toggle('vNews',v==='news');$('#tabBot').classList.toggle('on',v!=='news');$('#tabNews').classList.toggle('on',v==='news');
+function setView(v){NW.view=v;document.body.classList.toggle('vNews',v==='news');document.body.classList.toggle('vLive',v==='live');
+  $('#tabBot').classList.toggle('on',v==='bot');$('#tabNews').classList.toggle('on',v==='news');const tl=$('#tabLive');if(tl)tl.classList.toggle('on',v==='live');
   if(v==='news'){NW.unseen=0;$('#newsBadge').classList.remove('on');NW.key='';renderNews();}
-  try{history.replaceState(null,'',v==='news'?'#wiadomosci':location.pathname+location.search);}catch(e){}
-  if(v!=='news')window.dispatchEvent(new Event('resize'));}
-function setupTabs(){$('#tabBot').onclick=()=>setView('bot');$('#tabNews').onclick=()=>setView('news');
+  if(v==='live')try{renderLive(true);}catch(e){}
+  try{history.replaceState(null,'',v==='news'?'#wiadomosci':v==='live'?'#pieniadze':location.pathname+location.search);}catch(e){}
+  if(v==='bot')window.dispatchEvent(new Event('resize'));}
+function setupTabs(){$('#tabBot').onclick=()=>setView('bot');$('#tabNews').onclick=()=>setView('news');const tl=$('#tabLive');if(tl)tl.onclick=()=>setView('live');
+  const pl=$('#pLive');if(pl)pl.onclick=()=>setView('live');
   document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||!b.closest('#newsView'))return;const f=b.dataset.f;NW.flt=NW.flt===f&&f!=='all'?'all':f;NW.key='';renderNews();});
-  if(/wiadomosci|news/.test(location.hash))setView('news');}
+  if(/wiadomosci|news/.test(location.hash))setView('news');
+  else if(/pieniadze|live/.test(location.hash))setView('live');}
+
+const LV_KIND={session:'Sesja',intent:'Zlecenie',fill:'Realizacja',opened:'Otwarcie',closed:'Zamknięcie',trail:'Przesunięcie stopa',skip:'Pominięte',warn:'Uwaga',error:'Błąd',panic_off:'Panika — sprzedaż',KILL:'Wyłącznik',flatten_error:'Błąd sprzedaży',stop_placed:'Stop na giełdzie',reconcile:'Uzgodnienie salda'};
+function money(v,q,d){if(v==null||!isFinite(v))return '—';const n=nf(d==null?2:d).format(Math.abs(v));return (v<0?'−':'')+n+' '+(q||'USDC');}
+function moneyS(v,q){if(v==null||!isFinite(v)||Math.abs(v)<0.005)return '0,00 '+(q||'USDC');return (v<0?'−':'+')+nf(2).format(Math.abs(v))+' '+(q||'USDC');}
+function lvModeLabel(m){return m==='live'?'LIVE — prawdziwe pieniądze':m==='dryrun'?'Suchy bieg (bez zleceń)':m==='testnet'?'Testnet':m==='off'?'Wyłączony':'—';}
+function renderLive(){
+  const L=D&&D.live,q=(L&&L.quote)||'USDC';
+  const pill=$('#pLive'),ptxt=$('#livePillTxt'),badge=$('#liveBadge');
+  if(!L||!L.ok){
+    if(pill)setCls(pill,'pill money off');
+    if(ptxt)setT('#livePillTxt','Prawdziwe pieniądze: brak danych');
+    if(badge)badge.classList.remove('on');
+    setT('#lvMode','Brak danych');setCls($('#lvMode'),'lvMode stop');
+    return;
+  }
+  const live=L.mode==='live',dry=L.mode==='dryrun'||L.mode==='testnet';
+  if(pill)setCls(pill,'pill money '+(live&&L.runner?'live':L.mode==='off'||!L.runner?'off':'warn'));
+  const eqTxt=L.equity!=null?money(L.equity,q):'—';
+  setT('#livePillTxt',(live?'LIVE':'Tryb '+L.mode)+' • '+eqTxt+(L.runner?'':' • runner stoi'));
+  if(badge){badge.textContent=live?'LIVE':(L.mode||'').toUpperCase();badge.classList.toggle('on',live&&L.runner);}
+  const mc=$('#lvMode');setCls(mc,'lvMode '+(live&&L.runner?'go':L.mode==='off'||!L.runner?'stop':'dry'));
+  setT('#lvMode',lvModeLabel(L.mode)+(L.runner?' • bot działa':' • bot nie działa'));
+  setT('#lvEq',eqTxt);
+  const ret=L.ret,diff=(L.equity!=null&&L.startCap!=null)?L.equity-L.startCap:null;
+  setH('#lvSub','Start <b>'+money(L.startCap,q)+'</b> → <b class="'+cls(diff)+'">'+moneyS(diff,q)+(ret!=null?' ('+pc(ret,2)+')':'')+'</b>');
+  setT('#lvCash',money(L.cash,q));
+  setT('#lvRet',ret!=null?pc(ret,2):'—');
+  const np=(L.positions||[]).length;setT('#lvNpos',String(np));
+  setT('#lvPairs',(L.pairs||['BTC','ETH']).map(p=>p+'/'+q).join(' • '));
+  setT('#lvUpd',L.ts?('aktualizacja '+dhm(L.ts)+' (czas PL)'):'—');
+  const lim=L.limits||{};
+  if(lim.dailyLossPct!=null)setT('#lvLimDay',N1.format(lim.dailyLossPct)+'%');
+  if(lim.totalLossPct!=null)setT('#lvLimTot',N1.format(lim.totalLossPct)+'%');
+  if(lim.cap!=null)setT('#lvLimCap',money(lim.cap,q,0));
+  if(lim.minEntry!=null)setT('#lvLimMin',money(lim.minEntry,q,1));
+  setT('#lvHalt',L.halted?'Bot wstrzymał nowe wejścia (limit dzienny).':'Limit dzienny 10% i całkowity 30% zatrzymują handel, gdy strata je przekroczy. Limit kapitału bota to '+money(lim.cap,q,0)+'.');
+  const pos=L.positions||[];
+  const posH=!pos.length?'<div class="lvEmpty">Brak otwartych pozycji.</div>':'<table><thead><tr><th>Para</th><th>Wejście</th><th>Ilość</th><th>Cena teraz</th><th>Wynik</th><th>Stop</th></tr></thead><tbody>'+
+    pos.map(p=>'<tr><td><b>'+esc(p.pair)+'</b></td><td class="num">'+money(p.entry,q,p.entry>=1000?2:4)+'</td><td class="num">'+esc(p.qty==null?'—':String(p.qty))+'</td><td class="num">'+money(p.price,q,p.price>=1000?2:4)+'</td><td class="num '+cls(p.pnl)+'">'+moneyS(p.pnl,q)+'</td><td class="num">'+money(p.stop,q,p.stop>=1000?2:4)+'</td></tr>').join('')+'</tbody></table>';
+  setH('#lvPosBody',posH);
+  const rows=[];
+  for(const t of (L.trades||[]).slice().reverse()){
+    rows.push({ts:t.tOut||t.tIn,html:'<tr><td class="num">'+dhm(t.tOut||t.tIn)+'</td><td>Transakcja</td><td><b>'+esc(t.pair)+'</b></td><td>'+esc(t.why||'zamknięcie')+' • wejście '+money(t.entry,q,t.entry>=1000?2:4)+' → wyjście '+money(t.exit,q,t.exit>=1000?2:4)+', ilość '+esc(String(t.qty))+'</td><td class="num '+cls(t.pnl)+'">'+moneyS(t.pnl,q)+'</td></tr>'});
+  }
+  for(const j of (L.journal||[]).slice().reverse()){
+    let det='';
+    if(j.kind==='session')det='start '+money(j.startCap,q)+((j.pairs||[]).length?' • pary '+(j.pairs.map(p=>p+'/'+(j.quote||q)).join(', ')):"");
+    else if(j.kind==='intent')det=(j.a||'')+' '+(j.sym||'')+(j.quoteAmt!=null?' za '+money(j.quoteAmt,q):'')+(j.qty!=null?' ilość '+j.qty:'')+(j.why?' • '+j.why:'');
+    else if(j.kind==='fill')det=(j.side||'')+' '+(j.sym||'')+' '+(j.type||'')+' '+(j.status||'')+(j.avg!=null?' po '+money(j.avg,q,j.avg>=1000?2:4):'')+(j.quoteQty!=null?' • '+money(j.quoteQty,q):'');
+    else if(j.kind==='opened')det=(j.pair||'')+' ilość '+(j.qty??'—')+' po '+money(j.entry,q,j.entry>=1000?2:4)+' • stop '+money(j.stop,q,j.stop>=1000?2:4);
+    else if(j.kind==='closed')det=(j.pair||'')+' '+(j.why||'')+(j.pnl!=null?' • '+moneyS(j.pnl,q):'');
+    else if(j.kind==='trail')det=(j.pair||'')+' nowy stop '+money(j.stop,q,j.stop>=1000?2:4);
+    else if(j.kind==='skip')det=(j.pair||'')+' — '+(j.why||'');
+    else if(j.kind==='warn')det=j.t||'';
+    else if(j.kind==='error')det=(j.e||'')+(j.code!=null?' ('+j.code+')':'');
+    else if(j.kind==='stop_placed')det=(j.sym||'')+' '+(j.status||'złożony');
+    else if(j.kind==='reconcile')det='gotówka '+money(j.cash,q)+' • pozycji '+(j.npos??0);
+    else if(j.kind==='panic_off'||j.kind==='KILL')det=(j.why||'')+(j.out&&j.out.length?' • '+j.out.join('; '):'');
+    else if(j.kind==='flatten_error')det=(j.pair||'')+' '+(j.e||'');
+    else det='';
+    rows.push({ts:j.ts,html:'<tr><td class="num">'+((j.ts)?dhm(j.ts):'—')+'</td><td>'+esc(LV_KIND[j.kind]||j.kind)+'</td><td>'+esc(j.sym||j.pair||(j.mode||''))+'</td><td>'+esc(det)+'</td><td class="num '+(j.kind==='closed'?cls(j.pnl):'')+'">'+(j.kind==='closed'?moneyS(j.pnl,q):'')+'</td></tr>'});
+  }
+  setH('#lvJrBody',!rows.length?'<div class="lvEmpty">Jeszcze nie było zleceń w tej sesji.</div>':'<table><thead><tr><th>Czas (PL)</th><th>Typ</th><th>Para</th><th>Opis</th><th>Wynik</th></tr></thead><tbody>'+rows.map(r=>r.html).join('')+'</tbody></table>');
+}
 
 /* ---------- render szybki (co klatkę) ---------- */
 const kv={};
@@ -1105,7 +1235,7 @@ function drawRadar(T){
 let slowT=0,lastF=0,fN=0;
 function frame(now){
   const dt=Math.min(.1,(now-lastF)/1000||0.016);lastF=now;fN++;
-  if(D){lerp(now);try{renderFast(now);const T=now/1000;if(NW.view!=='news'){if(fN%2===0){drawChart(T);drawEq(T);drawRadar(T);}drawOrbit(dt);}}catch(e){console.error(e);}if(now-slowT>500){slowT=now;try{renderSlow(false);}catch(e){console.error(e);}}}
+  if(D){lerp(now);try{renderFast(now);const T=now/1000;if(NW.view==='bot'){if(fN%2===0){drawChart(T);drawEq(T);drawRadar(T);}drawOrbit(dt);}}catch(e){console.error(e);}if(now-slowT>500){slowT=now;try{renderSlow(false);}catch(e){console.error(e);}}}
   else if(now-slowT>1000){slowT=now;const sec=Math.round((Date.now()-net.opened)/1000);
     setT('#connTxt',sec>=20?'Brak danych ('+sec+' s)':'Łączenie…');
     if(sec>=20){const bn=$('#banner');bn.style.display='block';bn.textContent='Nie udało się jeszcze odebrać danych od bota ('+sec+' s). Strona próbuje dalej sama. Jeśli to trwa kilka minut, odśwież stronę.';}}
@@ -1116,7 +1246,7 @@ function init(){
   if(RELAY)connectRelay();else connectSSE();
   requestAnimationFrame(frame);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)orbit.sched.length=0;});
-  window.__JT={news:()=>({items:NW.items.size,view:NW.view,flt:NW.flt,shown:document.querySelectorAll('#nFeed .ni').length}),setView,state:()=>D?{connected:Date.now()-net.last<(RELAY?15000:7000),equity:liveEq(),trades:D.acct.trades,positions:D.pos.length,markets:D.mk.length,bars:D.mk[0].bars.length,sinceMs:Date.now()-net.last,key:net.keyState,bad:net.bad,focus,log:D.log.slice(-3).map(l=>l.text),fired:orbit.fired,events:evN,ticks:net.cnt}:{waiting:true,hello:net.hello,bad:net.bad,key:net.keyState},
+  window.__JT={news:()=>({items:NW.items.size,view:NW.view,flt:NW.flt,shown:document.querySelectorAll('#nFeed .ni').length}),setView,state:()=>D?{connected:Date.now()-net.last<(RELAY?15000:7000),equity:liveEq(),trades:D.acct.trades,positions:D.pos.length,markets:D.mk.length,bars:D.mk[0].bars.length,sinceMs:Date.now()-net.last,key:net.keyState,bad:net.bad,focus,log:D.log.slice(-3).map(l=>l.text),fired:orbit.fired,events:evN,ticks:net.cnt,live:D.live||null,view:NW.view}:{waiting:true,hello:net.hello,bad:net.bad,key:net.keyState},
     setFocus};
   if(/[?&]debug/.test(location.search)){window.__JT.fire=(m,p)=>pulse(m,p||1.3,false,0);window.__JT.fakeEv=(kind,text,sym)=>{const id=(D.log.length?D.log[D.log.length-1].id:0)+1;D.log.push({id,ts:Date.now(),kind,sym,text});scanEvents();renderLog(false);};}
 }
