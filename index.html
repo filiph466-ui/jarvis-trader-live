@@ -47,7 +47,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .tk.sel b{text-decoration:underline;text-underline-offset:4px}
 .coin{width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;font-style:normal;color:#000;flex:none;background:var(--c);box-shadow:0 0 10px var(--c)}
 /* siatka kart */
-#grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr);grid-template-areas:"hero chart orbit" "pos radar eq" "pos jr ses" "how bt bt"}
+#grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr);grid-template-areas:"hero chart orbit" "pos radar eq" "pos jr ses" "evo evo evo" "how bt bt"}
 #wHero{grid-area:hero}#wChart{grid-area:chart}#wOrbit{grid-area:orbit}#wPos{grid-area:pos}#wRadar{grid-area:radar}#wEq{grid-area:eq}#wJr{grid-area:jr}#wSes{grid-area:ses}#wHow{grid-area:how}#wBt{grid-area:bt}
 .w{--ar:255,46,136;position:relative;border:1px solid rgba(var(--ar),.34);border-radius:18px;background:linear-gradient(180deg,rgba(var(--ar),.07),rgba(255,255,255,.01) 38%),#050408;padding:16px 18px;min-width:0;display:flex;flex-direction:column;box-shadow:0 0 28px rgba(var(--ar),.10),inset 0 0 40px rgba(var(--ar),.05);overflow:hidden}
 .w:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(var(--ar),.95),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:sweep 5s linear infinite;opacity:.9}
@@ -185,8 +185,54 @@ footer{color:var(--dim2);font-size:12px;text-align:center;margin-top:20px;line-h
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;z-index:60;max-width:min(92vw,720px);background:rgba(20,6,14,.94);border:1px solid var(--pink);border-radius:14px;padding:11px 18px;font-size:13.5px;line-height:1.45;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 0 34px rgba(255,46,136,.5)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .g-DATA{color:var(--blue)}.g-TREND{color:var(--yellow)}.g-STOP{color:var(--vio)}.g-RISK{color:var(--red)}.g-SAFETY{color:var(--green)}.g-EXEC{color:var(--orange)}.g-WALLET{color:var(--cyan)}
-@media (max-width:1280px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero orbit" "chart chart" "pos radar" "pos jr" "eq ses" "how bt"}.chartbox{min-height:360px}}
-@media (max-width:780px){#app{padding:10px 10px 30px}#grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "orbit" "pos" "radar" "chart" "eq" "ses" "jr" "how" "bt";gap:12px}
+
+/* ---------- Ewolucja bota ---------- */
+#wEvo{grid-area:evo}
+.w.c-or{--ar:255,138,61}
+.evTop{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.evChip{display:inline-block;line-height:1.45;padding:6px 12px;border-radius:99px;border:1px solid rgba(var(--ar),.35);background:rgba(var(--ar),.06);font-size:12px;color:var(--dim);font-weight:600}
+.evChip b{color:var(--tx)}.evChip.ok{border-color:rgba(53,224,138,.5)}.evChip.ok .dot{background:var(--green);box-shadow:0 0 8px var(--green)}
+.evChip.fz{border-color:rgba(77,163,255,.7);background:rgba(77,163,255,.1)}.evChip.fz b{color:var(--blue)}
+.evChip .dot{display:inline-block;margin-right:6px;vertical-align:1px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+#evGrid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1.05fr)}
+.evBox{border:1px solid var(--line2);border-radius:14px;padding:12px 13px;background:rgba(255,255,255,.02);min-width:0}
+.evBox h3{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:800;margin-bottom:9px;display:flex;gap:8px;align-items:center}
+.evBox h3 .r{margin-left:auto;letter-spacing:0;text-transform:none;font-weight:600}
+.chV{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.vb{display:inline-grid;place-items:center;min-width:44px;height:30px;padding:0 8px;border-radius:10px;font-family:var(--mono);font-weight:800;font-size:14px;color:#000;background:linear-gradient(135deg,var(--amber),var(--orange));box-shadow:0 0 16px rgba(255,138,61,.55)}
+.vb.s{min-width:36px;height:24px;font-size:12px;border-radius:8px;background:rgba(255,255,255,.06);color:var(--tx);box-shadow:none;border:1px solid var(--line2)}
+.chV .t{font-size:15px;font-weight:800;line-height:1.2}.chV .t small{display:block;font-size:11.5px;color:var(--dim);font-weight:600;margin-top:2px}
+.plain{font-size:13px;line-height:1.55;margin:6px 0 10px}
+.pchips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.pc{font-size:11.5px;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line2);color:var(--dim);white-space:nowrap}.pc b{color:var(--tx);font-family:var(--mono)}
+.pc.chg{border-color:rgba(255,194,74,.6);background:rgba(255,194,74,.08);color:var(--amber)}.pc.chg b{color:var(--yellow)}
+.kv4{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kv4>div{border:1px solid var(--line2);border-radius:10px;padding:6px 8px;min-width:0}.kv4 .a{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}.kv4 .b{font-family:var(--mono);font-weight:800;font-size:14px;margin-top:2px}
+.lb{display:flex;flex-direction:column;gap:7px}
+.lr{display:grid;grid-template-columns:22px 40px minmax(0,1fr) 150px 112px;gap:9px;align-items:center;padding:8px 9px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid transparent}
+.lr.lead{border-color:rgba(255,194,74,.45);box-shadow:0 0 16px rgba(255,194,74,.12)}
+.lr .rk{font-family:var(--mono);font-weight:800;color:var(--dim);text-align:center}.lr.lead .rk{color:var(--yellow)}
+.lr .ds{min-width:0}.lr .ds .pchips{margin:0}
+.lr .ds .sub{font-size:11px;color:var(--dim);margin-top:4px}
+.shw{font-family:var(--mono);font-size:12px}.shw .x{display:flex;justify-content:space-between;gap:6px}
+.shb{position:relative;height:7px;border-radius:5px;background:rgba(255,255,255,.06);margin-top:4px;overflow:hidden}.shb i{position:absolute;top:0;bottom:0;border-radius:5px}
+.shb .z{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:rgba(255,255,255,.35)}
+.gate .gt{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}.gate .gt b{color:var(--tx);font-family:var(--mono)}
+.gbar{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;margin-top:5px}.gbar i{height:7px;border-radius:2px;background:rgba(255,255,255,.08)}.gbar i.on{background:var(--green);box-shadow:0 0 6px rgba(53,224,138,.6)}
+.tl{display:flex;flex-direction:column;gap:2px;max-height:430px;overflow:auto;padding-right:3px}
+.te{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:7px 4px;border-bottom:1px solid var(--line2);font-size:12.5px;line-height:1.45}
+.te .ic{font-size:16px;line-height:1.2;text-align:center}.te .tm{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.te.k-promote,.te.k-manual-promote{background:rgba(255,194,74,.06)}.te.k-rollback,.te.k-manual-rollback,.te.k-freeze{background:rgba(255,51,88,.06)}
+.evStats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+.evStats>div{border:1px solid var(--line2);border-radius:12px;padding:8px 10px;min-width:0;background:rgba(255,255,255,.015)}.evStats .a{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}.evStats .b{font-family:var(--mono);font-weight:800;font-size:15px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.evStats .c{font-size:11px;color:var(--dim);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evHow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.evHow>div{font-size:12.5px;line-height:1.5;color:var(--dim);padding:9px 11px;border-radius:12px;border:1px dashed rgba(var(--ar),.35)}.evHow b{color:var(--tx)}.evHow .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgb(var(--ar));color:#000;font-weight:800;font-size:11px;margin-right:6px}
+#evCd{font-family:var(--mono);font-weight:800;color:var(--yellow)}
+@media (max-width:1280px){#evGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}#evTl{grid-column:1 / -1}.evStats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:780px){#evGrid{grid-template-columns:minmax(0,1fr)}#evLbInfo{display:none}.evStats{grid-template-columns:1fr 1fr}.evHow{grid-template-columns:1fr}
+ .lr{grid-template-columns:22px 1fr auto;grid-template-areas:"rk ds v" "sh sh sh" "gt gt gt";row-gap:7px}.lr .rk{grid-area:rk}.lr .vb{grid-area:v}.lr .ds{grid-area:ds}.lr .shw{grid-area:sh}.lr .gate{grid-area:gt}.tl{max-height:360px}}
+@media (max-width:1280px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero orbit" "chart chart" "pos radar" "pos jr" "eq ses" "evo evo" "how bt"}.chartbox{min-height:360px}}
+@media (max-width:780px){#app{padding:10px 10px 30px}#grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "orbit" "pos" "radar" "chart" "eq" "ses" "jr" "evo" "how" "bt";gap:12px}
  .w{padding:14px 13px;border-radius:16px}#balance{font-size:clamp(48px,15vw,70px)}#status3{gap:6px}.st .b{font-size:16px}.st{padding:8px 8px}
  .rw{grid-template-columns:1fr auto;grid-template-areas:"id px" "g g"}.rw .id{grid-area:id}.rw .pxw{grid-area:px}.rw .gw{grid-area:g}.rw .chw{display:none}
  #cSym{font-size:24px}.chartbox{min-height:300px}.orbbox{min-height:320px}.radbox{height:230px}.hide-m{display:none}#dlog .ln{grid-template-columns:38px 70px 1fr}.demo{font-size:11px;padding:5px 11px}#ses{grid-template-columns:1fr 1fr}
@@ -233,7 +279,7 @@ footer{color:var(--dim2);font-size:12px;text-align:center;margin-top:20px;line-h
     <div class="ohlc num" id="ohlc"></div><span id="cState">BRAK POZYCJI</span></div>
   <div class="tabs" id="tabs"></div>
   <div class="chartbox"><canvas id="cv"></canvas></div>
-  <div class="legend"><span><i style="background:var(--cyan)"></i>EMA 20 (szybka)</span><span><i style="background:var(--vio)"></i>EMA 100 (wolna)</span><span><i style="background:var(--red);height:2px"></i>stop pozycji</span><span><i style="background:var(--pink);height:2px"></i>wejście</span><span><i style="background:#fff;height:2px;opacity:.7"></i>cena na żywo</span></div>
+  <div class="legend"><span><i style="background:var(--cyan)"></i>EMA <span class="pF">20</span> (szybka)</span><span><i style="background:var(--vio)"></i>EMA <span class="pS">100</span> (wolna)</span><span><i style="background:var(--red);height:2px"></i>stop pozycji</span><span><i style="background:var(--pink);height:2px"></i>wejście</span><span><i style="background:#fff;height:2px;opacity:.7"></i>cena na żywo</span></div>
   <div class="sig" id="sig">—</div>
 </section>
 
@@ -276,12 +322,28 @@ footer{color:var(--dim2);font-size:12px;text-align:center;margin-top:20px;line-h
   <div id="journal" class="feed"></div>
 </section>
 
+<section class="w c-or" id="wEvo">
+  <div class="wh"><h2>Ewolucja bota</h2><span class="r">następna re‑optymalizacja za <span id="evCd">--:--:--</span> <span id="evCdAt" class="mut"></span></span></div>
+  <div class="evTop" id="evTop"></div>
+  <div id="evGrid">
+    <div class="evBox" id="evChamp"><h3>Champion — handluje teraz</h3><div class="empty">czekam na dane z procesu ewolucji…</div></div>
+    <div class="evBox" id="evLb"><h3>Challengerzy — grają „na niby” na żywo<span class="r num" id="evLbInfo"></span></h3><div class="lb" id="evRows"></div></div>
+    <div class="evBox" id="evTl"><h3>Historia zmian</h3><div class="tl" id="evTimeline"></div></div>
+  </div>
+  <div class="evStats" id="evStats"></div>
+  <div class="evHow">
+    <div><span class="n">1</span><b>Codziennie</b> po zamknięciu świecy 00:00 UTC bot testuje setki wariantów strategii na historii z kosztami (w niedzielę całą siatkę ~12 tys.). Wynik karany za złożoność i liczbę prób.</div>
+    <div><span class="n">2</span><b>Najlepsze 6</b> gra „na niby” na żywych cenach obok championa. Prawdziwe pieniądze wirtualne zostają przy championie.</div>
+    <div><span class="n">3</span><b>Zmiana</b> tylko gdy wariant spełni wszystkie <span id="evNRules">15</span> warunków (min. <span id="evGd">14</span> dni i <span id="evGt">8</span> transakcji w cieniu, lepszy też przy podwójnych kosztach). Jeśli po zmianie idzie gorzej niż oczekiwano — bot sam wraca do poprzedniej wersji.</div>
+  </div>
+</section>
+
 <section class="w c-vi how" id="wHow">
   <div class="wh"><h2>Jak to działa</h2></div>
   <ol>
-    <li>Co 4 godziny, po zamknięciu świecy, bot liczy dwie średnie cen: szybką (EMA 20) i wolną (EMA 100).</li>
+    <li>Co 4 godziny, po zamknięciu świecy, bot liczy dwie średnie cen: szybką (EMA <span class="pF">20</span>) i wolną (EMA <span class="pS">100</span>).</li>
     <li>Szybka nad wolną i cena nad wolną → <b class="up">trend wzrostowy</b>, bot kupuje (long). Odwrotnie → <b class="dn">trend spadkowy</b>, bot gra na spadek (short).</li>
-    <li>Stop jest 4× typowy ruch świecy (ATR) od ceny i idzie za nią. Wyjście: stop albo odwrócenie trendu, potem przerwa 12 h na tej monecie.</li>
+    <li>Stop jest <span id="hStop">4</span>× typowy ruch świecy (ATR) od ceny i idzie za nią. Wyjście: stop albo odwrócenie trendu<span id="hCool">, potem przerwa 12 h na tej monecie</span>.<span id="hExtra"></span> Parametry może zmieniać tylko proces ewolucji (sekcja wyżej).</li>
     <li>Ryzyko <b id="hRisk">1,5%</b> kapitału na transakcję, maks. 1/7 kapitału na monetę. Koszty: prowizja 0,1% + spread + poślizg.</li>
   </ol>
   <div class="note">Między decyzjami bot nie handluje, ale ceny, wynik i odległość do stopu odświeżają się na żywo. Wygrywa zwykle ok. 35–40% transakcji, a zyskowne są większe niż stratne.</div>
@@ -331,7 +393,7 @@ function mergeById(dst,src,max){if(!src)return dst;const last=dst.length?dst[dst
 let logSeen=0,trSeen=0,shownLog=0,evN=0;
 function onFull(m){
   const first=!D;
-  D={meta:m.meta,acct:m.acct,pos:m.pos,mk:m.mk,trades:m.trades||[],log:m.log||[],eq:m.eq||[],daily:m.daily||[],bt:m.bt,P:m.P};
+  D={meta:m.meta,acct:m.acct,pos:m.pos,mk:m.mk,trades:m.trades||[],log:m.log||[],eq:m.eq||[],daily:m.daily||[],bt:m.bt,P:m.P,evo:m.evo||null};
   for(const k of D.mk){k.bars=k.bars||[];}
   if(!focus||!D.mk.find(x=>x.sym===focus))focus=(D.pos[0]&&D.pos[0].sym)||D.mk[0].sym;
   setTargets();
@@ -354,7 +416,7 @@ function onTick(m){
   for(const k of D.mk){const o=old[k.sym];if(o&&k.mid!==o)flashPx(k.sym,k.mid>o?1:-1);}
   scanEvents();heartbeat();
 }
-const KIND_MOD={entry:'EXEC',exit:'EXEC',trail:'STOP',bar:'TREND',block:'SAFETY',risk:'RISK',day:'WALLET',wallet:'WALLET'};
+const KIND_MOD={entry:'EXEC',exit:'EXEC',trail:'STOP',bar:'TREND',block:'SAFETY',risk:'RISK',day:'WALLET',wallet:'WALLET',evo:'TREND'};
 function scanEvents(){
   const fresh=D.log.filter(l=>l.id>logSeen);if(!fresh.length)return;
   logSeen=fresh[fresh.length-1].id;
@@ -370,6 +432,7 @@ function scanEvents(){
     else if(k==='block'){chainP(/spread|cen[ay]|nieświeże|quote/i.test(tx)?[4]:[3,4],d);toast('⛔ '+clip(tx),'#ffc24a');}
     else if(k==='risk'){chainP([3],d);toast('⚠️ '+clip(tx),'#ff3358');}
     else if(k==='day'||k==='wallet'){pulse(6,1.1,false,d);}
+    else if(k==='evo'){chainP([1,2,3],d);if(/AWANS|WYCOFANIE|awans|wycof/.test(tx)){flashCard(['wEvo'],'flashP');toast('🧬 '+clip(tx),'#ff8a3d');}}
     else pulse(0,1,false,d);
     d+=260;
   }
@@ -437,7 +500,7 @@ const PC={BTC:'#ff9a2e',ETH:'#7b8cff',SOL:'#2ff3a5',XRP:'#3fd2ff',BNB:'#ffd23f',
 const pcol=s=>PC[s]||'#ff5fa8';
 const MODS=[
  {k:'DATA',c:'#4da3ff',shape:0,tag:'DATA',g:'DATA',d:'DATA: odbiera ceny kupna i sprzedaży z Binance co ~2 s dla 7 par.'},
- {k:'TREND',c:'#ffd23f',shape:2,tag:'TREND',g:'TREND',d:'TREND: po zamknięciu świecy 4h porównuje EMA 20 z EMA 100 i wybiera long, short albo czekanie.'},
+ {k:'TREND',c:'#ffd23f',shape:2,tag:'TREND',g:'TREND',d:'TREND: po zamknięciu świecy 4h porównuje szybką EMA z wolną EMA i wybiera long, short albo czekanie.'},
  {k:'ATR STOP',c:'#a972ff',shape:3,tag:'STOP',g:'STOP',d:'ATR STOP: pilnuje stopu (4× typowy ruch świecy) i przesuwa go za ceną.'},
  {k:'RISK',c:'#ff3358',shape:5,tag:'RISK',g:'RISK',d:'RISK: liczy wielkość pozycji (1,5% kapitału ryzyka), limit na monetę i dzienny limit straty.'},
  {k:'SAFETY',c:'#35e08a',shape:1,tag:'SAFETY',g:'SAFETY',d:'SAFETY: blokuje wejście, gdy spread jest za duży (>15 bps) albo ceny są nieświeże.'},
@@ -500,7 +563,7 @@ function renderSlow(full){
     const g=k.tr.g,s=k.tr.a?g/k.tr.a:0,w=clamp(Math.abs(s)/3,0.02,1)*50;
     const gi=r.querySelector('.gauge i');const col=k.tr.s>0?'var(--green)':k.tr.s<0?'var(--red)':'var(--amber)';
     gi.style.cssText='background:'+col+';box-shadow:0 0 10px '+col+';'+(g>=0?'left:50%;':'left:'+(50-w)+'%;')+'width:'+w+'%';
-    const gt=(g>=0?'+':'−')+N1.format(Math.abs(g*100))+'% • '+N1.format(Math.abs(s))+' ATR';r.querySelector('.gw').title='EMA 20 jest '+N2.format(Math.abs(g*100))+'% '+(g>=0?'nad':'pod')+' EMA 100 ('+N1.format(Math.abs(s))+' typowych ruchów świecy ATR)';
+    const gt=(g>=0?'+':'−')+N1.format(Math.abs(g*100))+'% • '+N1.format(Math.abs(s))+' ATR';r.querySelector('.gw').title='EMA '+(D.P&&D.P.fast||20)+' jest '+N2.format(Math.abs(g*100))+'% '+(g>=0?'nad':'pod')+' EMA '+(D.P&&D.P.slow||100)+' ('+N1.format(Math.abs(s))+' typowych ruchów świecy ATR)';
     const gx=r.querySelector('.gtxt');if(gx.textContent!==gt)gx.textContent=gt;
     const c24=r.querySelector('.c24'),ct=pc(k.q24||0,1)+' 24h';if(c24.textContent!==ct){c24.textContent=ct;c24.className='c24 num '+cls(k.q24);}
     const tab=document.querySelector('.tab[data-s="'+k.sym+'"] .ar');if(tab){tab.textContent=p?(p.side>0?'L':'S'):(k.tr.s>0?'▲':k.tr.s<0?'▼':'•');tab.style.color=k.tr.s>0?'var(--green)':k.tr.s<0?'var(--red)':'var(--dim)';}
@@ -536,6 +599,7 @@ function renderSlow(full){
   else bn.style.display='none';
   // pozycje + sesja + log
   renderPos(full);renderSession();renderJournal(full);renderLog(full);renderSig();if(full)renderBt();
+  renderEvo();renderParams();
   setT('#posInfo',D.pos.length?('zaangażowane '+usd(expo)+' z '+usd(eq)):'');
   setT('#eqInfo','od '+dhm(A.startedAt));
   setT('#jInfo',A.trades?A.trades+' zamkniętych':'');
@@ -545,7 +609,7 @@ function renderSig(){
   if(!D)return;const k=D.mk.find(x=>x.sym===focus);if(!k)return;const p=D.pos.find(x=>x.sym===focus);
   const g=k.tr.g,dir=k.tr.s;
   let s='<b style="color:'+pcol(k.sym)+'">'+k.sym+'</b>: '+(dir>0?'<b class="up">trend wzrostowy</b>':dir<0?'<b class="dn">trend spadkowy</b>':'<b>brak wyraźnego trendu</b>')+
-    ' • EMA 20 jest '+N2.format(Math.abs(g*100))+'% '+(g>=0?'nad':'pod')+' EMA 100 • typowy ruch świecy (ATR): '+N1.format(k.tr.a*100)+'% • spread '+N1.format(k.sp)+' bps';
+    ' • EMA '+(D.P&&D.P.fast||20)+' jest '+N2.format(Math.abs(g*100))+'% '+(g>=0?'nad':'pod')+' EMA '+(D.P&&D.P.slow||100)+' • typowy ruch świecy (ATR): '+N1.format(k.tr.a*100)+'% • spread '+N1.format(k.sp)+' bps';
   if(p)s+='<br>Pozycja <b>'+(p.side>0?'LONG':'SHORT')+'</b> od '+dhm(p.entryTs)+' po '+px(p.entry)+' • stop '+px(p.stop)+(p.trailMoves?' (przesunięty '+p.trailMoves+'×)':'')+' • wynik <b class="'+cls(unreal(p))+'">'+susd(unreal(p))+'</b>';
   else if(k.cool>0)s+='<br>Przerwa po ostatnim wyjściu: jeszcze '+k.cool+' świec 4h bez nowego wejścia.';
   else s+='<br>Brak pozycji. '+(dir?'Bot wejdzie przy następnej decyzji, jeśli trend się utrzyma.':'Bot czeka, aż średnie i cena ułożą się w jednym kierunku.');
@@ -624,6 +688,74 @@ function renderBt(){
   $('#bt').innerHTML=h;
 }
 
+/* ---------- Ewolucja bota (dane: D.evo z procesu ewolucji, przez pełną migawkę co ~30 s) ---------- */
+const PN={fast:'EMA szybka',slow:'EMA wolna',stopAtr:'stop',cool:'przerwa',sides:'kierunki',regime:'filtr BTC',risk:'ryzyko'};
+function pv(k,v){if(k==='stopAtr')return N1.format(v).replace(',0','')+'×ATR';if(k==='cool')return v+' św. ('+(v*4)+' h)';if(k==='sides')return v==='LS'?'long + short':v==='L'?'tylko long':'tylko short';
+  if(k==='regime')return v==='btc'?'włączony':'wyłączony';if(k==='risk')return nf(2).format(v*100).replace(/,?0+$/,'')+'%';return String(v);}
+function pChips(p,base){let h='';for(const k of ['fast','slow','stopAtr','cool','sides','regime','risk']){const ch=base&&base[k]!==p[k];
+  if(base&&!ch)continue;h+='<span class="pc'+(ch?' chg':'')+'">'+PN[k]+' <b>'+(ch?esc(pv(k,base[k]))+' → ':'')+esc(pv(k,p[k]))+'</b></span>';}
+  return h||'<span class="pc">bez zmian parametrów</span>';}
+function plainP(p){return 'Kupuje (long), gdy szybka średnia z '+p.fast+' świec 4h jest nad wolną z '+p.slow+' świec i cena jest nad wolną; '+(p.sides==='L'?'nie gra na spadki':'gra na spadek (short) w odwrotnej sytuacji')+(p.sides==='S'?' (tylko short — bez kupowania)':'')+
+  '. Stop '+pv('stopAtr',p.stopAtr)+' od ceny, przesuwany za zyskiem. '+(p.cool?'Po wyjściu czeka '+(p.cool*4)+' h na tej monecie. ':'')+(p.regime==='btc'?'Long tylko gdy BTC jest nad swoją średnią z 200 świec, short tylko gdy pod. ':'')+'Ryzyko '+pv('risk',p.risk)+' kapitału na transakcję.';}
+const ACT={init:'start systemu',promote:'awans automatyczny','manual-promote':'awans ręczny (admin)',rollback:'automatyczny powrót','manual-rollback':'ręczny powrót (admin)'};
+const TIC={init:'🚀',reopt:'🔬',challenger:'🧪',retire:'🗑️',promote:'🏆','manual-promote':'👑',rollback:'↩️','manual-rollback':'↩️',freeze:'🧊',unfreeze:'🔥'};
+const ppx=v=>v==null?'—':pc(v,1);
+const MBf=b=>b>=1e9?N1.format(b/1e9)+' GB':Math.round(b/1e6)+' MB';
+let evoKey='';
+function renderEvo(){
+  const E=D.evo;if(!E){if(evoKey!=='none'){evoKey='none';$('#evTop').innerHTML='<span class="evChip"><span class="dot"></span>Proces ewolucji jeszcze nie przysłał danych</span>';}return;}
+  if(E.ts===evoKey)return;evoKey=E.ts;
+  const C=E.champion,cp=C.p,age=Date.now()-E.ts;
+  setT('#evGd',String(E.guard.days));setT('#evGt',String(E.guard.trades));
+  // pasek statusu
+  let t='';
+  t+=E.frozen?'<span class="evChip fz">🧊 <b>Zamrożona</b> — '+esc(E.frozen.reason)+'</span>':'<span class="evChip ok"><span class="dot"></span><b>Aktywna 24/7</b> • dane z '+hm(E.ts)+'</span>';
+  t+='<span class="evChip">Champion <b>v'+C.v+'</b> od '+dhm(C.since)+'</span>';
+  t+='<span class="evChip">Challengerów <b>'+E.challengers.length+'</b></span>';
+  if(E.reopt)t+='<span class="evChip">Ostatni test <b>'+dhm(E.reopt.ts)+'</b> • '+E.reopt.n.toLocaleString('pl-PL')+' wariantów</span>';
+  t+='<span class="evChip">Bramki: <b>'+E.guard.days+' dni</b> w cieniu • zmiana max co <b>'+E.guard.cool+' dni</b> • awaryjny powrót przy <b>−'+Math.round(E.guard.ddr*100)+'%</b></span>';
+  $('#evTop').innerHTML=t;
+  // champion
+  let h='<h3>Champion — handluje teraz<span class="r">'+esc(ACT[C.action]||C.action)+'</span></h3><div class="chV"><span class="vb">v'+C.v+'</span><div class="t">'+esc(C.d.replace(/, ryzyko.*$/,''))+'<small>od '+dhm(C.since)+' (czas PL)</small></div></div>';
+  h+='<div class="plain">'+esc(plainP(cp))+'</div><div class="pchips">'+pChips(cp)+'</div>';
+  if(C.ev)h+='<div class="kv4"><div title="Mediana Sharpe z 5 okresów walk-forward minus kara za złożoność"><div class="a">Wynik testu</div><div class="b '+cls(C.ev.s)+'">'+N2.format(C.ev.s)+'</div></div><div title="Deflated Sharpe: prawdopodobieństwo, że wynik nie jest przypadkiem po uwzględnieniu liczby prób"><div class="a">DSR</div><div class="b">'+N2.format(C.ev.dsr)+'</div></div>'+
+    '<div><div class="a">Historia (z kosztami)</div><div class="b '+cls(C.ev.ret)+'">'+pc(C.ev.ret,1)+'</div></div><div><div class="a">Maks. obsunięcie</div><div class="b dn">'+pc(C.ev.dd,1)+'</div></div></div>';
+  if(C.watch)h+='<div class="note" style="margin-top:8px">Od awansu na żywo: <b class="'+cls(C.watch.r)+'">'+pc(C.watch.r,2)+'</b> w '+N1.format(C.watch.days)+' dni — '+(C.watch.ok?'w paśmie oczekiwań':'<b class="dn">poza pasmem</b>')+'</div>';
+  else h+='<div class="note" style="margin-top:8px">Powód: '+esc(C.reason||'—')+'</div>';
+  $('#evChamp').innerHTML=h;
+  // ranking
+  setT('#evLbInfo','wynik od narodzin vs champion w tym samym czasie');
+  let r='';if(!E.challengers.length)r='<div class="empty">Brak challengerów — pojawią się po najbliższej re‑optymalizacji.</div>';
+  const mx=Math.max(0.01,...E.challengers.map(c=>c.sh?Math.max(Math.abs(c.sh.r),Math.abs(c.sh.cr)):0));
+  E.challengers.forEach((c,i)=>{const s=c.sh,d=s?s.r-s.cr:null,lead=i===0&&s&&d>0;
+    const bar=v=>{const w=Math.min(50,Math.abs(v)/mx*50);return v>=0?'left:50%;width:'+w+'%':'left:'+(50-w)+'%;width:'+w+'%';};
+    r+='<div class="lr'+(lead?' lead':'')+'"><span class="rk">'+(i+1)+'</span><span class="vb s">v'+c.v+'</span><div class="ds"><div class="pchips">'+pChips(c.p,cp)+'</div><div class="sub">'+(c.prev?'poprzedni champion (gotowy do powrotu) • ':'')+'gra od '+dhm(c.born)+(c.ev?' • test '+N2.format(c.ev.s)+' • DSR '+N2.format(c.ev.dsr):'')+'</div></div>'+
+      '<div class="shw" title="Symulacja na żywych świecach od momentu dodania (ta sama logika i koszty co champion)"><div class="x"><span>cień <b class="'+(s?cls(s.r):'')+'">'+ppx(s&&s.r)+'</b></span><span class="mut">champ '+ppx(s&&s.cr)+'</span></div>'+
+      '<div class="shb"><span class="z"></span>'+(s?'<i style="'+bar(s.cr)+';background:rgba(255,255,255,.22)"></i><i style="'+bar(s.r)+';height:4px;top:1.5px;background:'+(d>=0?'var(--green)':'var(--red)')+';box-shadow:0 0 8px '+(d>=0?'var(--green)':'var(--red)')+'"></i>':'')+'</div>'+
+      '<div class="x mut" style="font-size:10.5px;margin-top:3px"><span>'+(s?N1.format(s.days)+'/'+E.guard.days+' dni':'—')+'</span><span>'+(s?s.t+'/'+E.guard.trades+' trans.':'')+'</span></div></div>'+
+      '<div class="gate" title="'+(c.ck&&c.ck.f.length?'Brakuje: '+esc(c.ck.f.join(', ')):'Spełnia wszystkie warunki')+'"><div class="gt"><span>warunki awansu</span><b>'+(c.ck?c.ck.p+'/'+c.ck.n:'—')+'</b></div><div class="gbar">'+(c.ck?Array.from({length:c.ck.n},(_,j)=>'<i class="'+(j<c.ck.p?'on':'')+'"></i>').join(''):'')+'</div>'+
+      '<div class="mut" style="font-size:10.5px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(c.ck?(c.ck.f.length?'brak: '+esc(c.ck.f[0])+(c.ck.f.length>1?' +'+(c.ck.n-c.ck.p-1):''):'gotowy do awansu'):'')+'</div></div></div>';});
+  $('#evRows').innerHTML=r;
+  // oś czasu
+  $('#evTimeline').innerHTML=E.timeline.map(e=>'<div class="te k-'+e.k+'"><span class="ic">'+(TIC[e.k]||'•')+'</span><div><div class="tm">'+dhm(e.ts)+'</div>'+esc(e.t)+'</div></div>').join('')||'<div class="empty">brak zdarzeń</div>';
+  // baza
+  const B=E.db;let st='';
+  const cell=(a,b,c)=>'<div><div class="a">'+a+'</div><div class="b">'+b+'</div><div class="c">'+c+'</div></div>';
+  st+=cell('Baza danych',MBf(B.bytes),'SQLite (WAL), kopia co dzień');
+  st+=cell('Świece 1 min',Math.round(B.days)+' dni',(B.c1m/1e6).toFixed(2).replace('.',',')+' mln wierszy (7 par)');
+  st+=cell('Dziennik bota',B.journal.toLocaleString('pl-PL'),B.trades+' transakcji w archiwum');
+  st+=cell('Przetestowane warianty',B.trials.toLocaleString('pl-PL'),E.reopt&&E.reopt.ne?'niezależnych ≈ '+E.reopt.ne+' (do DSR)':'—');
+  st+=cell('Re‑optymalizacje',String(B.runs),E.reopt?N1.format(E.reopt.ms/1000)+' s ostatnia':'—');
+  st+=cell('Kopia zapasowa',B.backup?hm(B.backup.ts):'—',B.backup?dhm(B.backup.ts).slice(0,5)+' • '+B.backup.mb+' MB':'jeszcze nie było');
+  $('#evStats').innerHTML=st;
+}
+function renderEvoFast(){const E=D.evo;if(!E)return;const n=E.next.daily;setT('#evCd',cdTxt(n-Date.now()));setT('#evCdAt','('+hm(n)+(E.next.weekly===n?', pełna tygodniowa':'')+')');}
+let pKey='';
+function renderParams(){const P=D.P;if(!P)return;const k=[P.fast,P.slow,P.stopAtr,P.coolBars,P.sides,P.regime].join();if(k===pKey)return;pKey=k;
+  document.querySelectorAll('.pF').forEach(e=>e.textContent=P.fast);document.querySelectorAll('.pS').forEach(e=>e.textContent=P.slow);
+  setT('#hStop',N1.format(P.stopAtr).replace(',0',''));setT('#hCool',P.coolBars?', potem przerwa '+(P.coolBars*4)+' h na tej monecie':'');
+  setT('#hExtra',(P.sides==='L'?' Tylko long.':P.sides==='S'?' Tylko short.':'')+(P.regime==='btc'?' Filtr trendu BTC (średnia 200).':''));}
+
 /* ---------- render szybki (co klatkę) ---------- */
 const kv={};
 function anim(id,val,fmt){const o=kv[id]||(kv[id]={v:val});o.v+=(val-o.v)*0.18;if(Math.abs(val-o.v)<1e-6)o.v=val;const t=fmt(o.v);if(prevTxt[id]!==t){$(id).textContent=t;prevTxt[id]=t;}}
@@ -640,7 +772,7 @@ function renderFast(now){
   setT('#stPosB',String(D.pos.length));setT('#stPosC',nL+' long • '+nS+' short');setT('#lN',String(nL));setT('#sN',String(nS));
   const sz=D.pos.reduce((a,p)=>a+(p.side>0?p.size:0),0),tot=D.pos.reduce((a,p)=>a+p.size,0);
   const lb=$('#lsBar');lb.classList.toggle('empty',!tot);if(tot)lb.firstChild.style.width=(sz/tot*100).toFixed(1)+'%';
-  const left=D.meta.nextClose-Date.now();const cdt=cdTxt(left);setT('#cd',cdt);setT('#cd2',cdt);
+  const left=D.meta.nextClose-Date.now();const cdt=cdTxt(left);setT('#cd',cdt);setT('#cd2',cdt);renderEvoFast();
   for(const k of D.mk){const t=px(mid(k.sym));
     for(const e of document.querySelectorAll('[data-px="'+k.sym+'"]'))if(e._t!==t){e.textContent=t;e._t=t;}
     for(const e of document.querySelectorAll('[data-ch="'+k.sym+'"]')){const ct=(k.q24>=0?'▲':'▼')+N1.format(Math.abs(k.q24*100))+'%';if(e._t!==ct){e.textContent=ct;e._t=ct;e.className='ch num '+cls(k.q24);}}}
@@ -838,7 +970,7 @@ function init(){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)orbit.sched.length=0;});
   window.__JT={state:()=>D?{connected:Date.now()-net.last<(RELAY?15000:7000),equity:liveEq(),trades:D.acct.trades,positions:D.pos.length,markets:D.mk.length,bars:D.mk[0].bars.length,sinceMs:Date.now()-net.last,key:net.keyState,bad:net.bad,focus,log:D.log.slice(-3).map(l=>l.text),fired:orbit.fired,events:evN,ticks:net.cnt}:{waiting:true,hello:net.hello,bad:net.bad,key:net.keyState},
     setFocus};
-  if(/[?    fire:(m,p)=>pulse(m,p||1.3,false,0),setFocus};]debug/.test(location.search)){window.__JT.fire=(m,p)=>pulse(m,p||1.3,false,0);window.__JT.fakeEv=(kind,text,sym)=>{const id=(D.log.length?D.log[D.log.length-1].id:0)+1;D.log.push({id,ts:Date.now(),kind,sym,text});scanEvents();renderLog(false);};}
+  if(/[?&]debug/.test(location.search)){window.__JT.fire=(m,p)=>pulse(m,p||1.3,false,0);window.__JT.fakeEv=(kind,text,sym)=>{const id=(D.log.length?D.log[D.log.length-1].id:0)+1;D.log.push({id,ts:Date.now(),kind,sym,text});scanEvents();renderLog(false);};}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
