@@ -1014,7 +1014,7 @@ function renderLive(){
   }
   for(const j of (L.journal||[]).slice().reverse()){
     let det='';
-    if(j.kind==='session')det='start '+money(j.startCap,q)+((j.pairs||[]).length?' • pary '+(j.pairs.map(p=>p+'/'+(j.quote||q)).join(', ')):"");
+    if(j.kind==='session'){const qq=j.quote||q;det='start '+money(j.startCap,qq)+((j.pairs||[]).length?' • pary '+(j.pairs.map(p=>p+'/'+qq).join(', ')):"");}
     else if(j.kind==='intent')det=(j.a||'')+' '+(j.sym||'')+(j.quoteAmt!=null?' za '+money(j.quoteAmt,q):'')+(j.qty!=null?' ilość '+j.qty:'')+(j.why?' • '+j.why:'');
     else if(j.kind==='fill')det=(j.side||'')+' '+(j.sym||'')+' '+(j.type||'')+' '+(j.status||'')+(j.avg!=null?' po '+money(j.avg,q,j.avg>=1000?2:4):'')+(j.quoteQty!=null?' • '+money(j.quoteQty,q):'');
     else if(j.kind==='opened')det=(j.pair||'')+' ilość '+(j.qty??'—')+' po '+money(j.entry,q,j.entry>=1000?2:4)+' • stop '+money(j.stop,q,j.stop>=1000?2:4);
