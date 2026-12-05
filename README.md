@@ -1,5 +1,5 @@
-# Jarvis Trader — podgląd na żywo
+# Jarvis Trader v2 — podgląd na żywo (konto demo)
 
-Podgląd (tylko do odczytu) bota paper-tradingowego. Wirtualne pieniądze, prawdziwe ceny z Binance.
-Strona odbiera podpisane (Ed25519) migawki stanu bota przez publiczny relay i animuje je w przeglądarce.
-W repozytorium nie ma żadnych sekretów — tylko klucz publiczny do weryfikacji podpisu.
+Strona tylko do odczytu. Bot handluje wirtualnymi pieniędzmi (paper trading) na prawdziwych cenach z Binance i nie ma kluczy do giełdy.
+Strategia: trend na świecach 4h (EMA 20/100, stop 4×ATR, long i short) na BTC, ETH, SOL, XRP, BNB, DOGE i SUI.
+Dane przychodzą przez relay smee.io jako migawki podpisane Ed25519, a strona sprawdza podpis.
